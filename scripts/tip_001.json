@@ -1,0 +1,14 @@
+{
+  "handle": "dedsecbiker",
+  "title": "TIP_001 // TARGET FIXATION",
+  "voice": { "name": "en-IN-PrabhatNeural", "rate": "+6%" },
+  "lines": [
+    { "scene": "hook", "text": "You go where you look.", "emph": ["look"] },
+    { "scene": "road", "focus": "pothole_look", "text": "Stare at the pothole.", "emph": ["pothole"] },
+    { "scene": "road", "focus": "pothole", "text": "And your bike goes straight to it.", "emph": ["straight"] },
+    { "scene": "road", "focus": "gap", "text": "Look at the clear line instead.", "emph": ["clear"] },
+    { "scene": "card", "text": "Eyes up. Head turns. Look through the turn.", "emph": ["eyes", "head"],
+      "card": ["> RULE_01: EYES UP", "> RULE_02: HEAD TURNS", "> RULE_03: LOOK THROUGH THE TURN"] },
+    { "scene": "cta", "text": "Follow for daily riding tips.", "emph": ["daily"] }
+  ]
+}
