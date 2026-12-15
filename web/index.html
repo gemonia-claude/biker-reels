@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Poppins'; src: url('fonts/Poppins-Bold.ttf'); font-weight: 700; }
+  html, body { margin: 0; background: #000; width: 720px; height: 1280px; overflow: hidden; }
+  #c { position: absolute; inset: 0; width: 720px; height: 1280px; }
+  #vig { position: absolute; inset: 0; pointer-events: none;
+         background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 50%, rgba(0,0,0,.5) 100%); }
+  #cap { position: absolute; left: 56px; right: 56px; top: 170px; text-align: center;
+         font: 700 44px/1.22 'Poppins', sans-serif; color: #fff; letter-spacing: .2px;
+         text-shadow: 0 2px 16px rgba(0,0,0,.55); opacity: 0; }
+  #cap .e { color: #7fe7ff; }
+  #handle { position: absolute; bottom: 150px; left: 0; right: 0; text-align: center;
+            font: 700 20px 'Poppins', sans-serif; color: rgba(255,255,255,.42); letter-spacing: 1px; }
+  #mascot { position: absolute; left: 50%; top: 330px; width: 300px; margin-left: -150px;
+            mix-blend-mode: screen; opacity: 0; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c" width="720" height="1280"></canvas>
+<div id="vig"></div>
+<img id="mascot" src="mascot.jpg">
+<div id="cap"></div>
+<div id="handle">@dedsecbiker</div>
+<div id="fade"></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
