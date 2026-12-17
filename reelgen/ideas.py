@@ -35,18 +35,41 @@ Do not use em dashes. Do not give medical or legal advice. Riding advice must be
 {guidance}"""
 
 
+def _models(key):
+    if env.get("GEMINI_MODEL"):
+        return [env.get("GEMINI_MODEL")]
+    out = []
+    try:
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                         params={"key": key, "pageSize": 200}, timeout=30)
+        if r.status_code == 200:
+            for m in r.json().get("models", []):
+                n = m["name"].split("/")[-1]
+                if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n \
+                        and not any(x in n for x in ("image", "tts", "live", "audio", "thinking", "exp", "preview", "lite")):
+                    out.append(n)
+    except Exception:
+        pass
+    out.sort(reverse=True)
+    return out + MODELS
+
+
 def _call(prompt):
     key = env.get("GEMINI_API_KEY", required=True)
-    last = None
-    for m in ([env.get("GEMINI_MODEL")] if env.get("GEMINI_MODEL") else MODELS):
+    errs = []
+    for m in _models(key)[:6]:
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                           params={"key": key}, timeout=90,
                           json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
         if r.status_code == 200:
-            txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(re.sub(r"^```json|```$", "", txt.strip()))
-        last = f"{m}: {r.status_code} {r.text[:200]}"
-    raise RuntimeError("Gemini failed: " + str(last))
+            try:
+                txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                return json.loads(re.sub(r"^```json|```$", "", txt.strip()))
+            except Exception as e:
+                errs.append(f"{m}: bad reply {e}")
+                continue
+        errs.append(f"{m}: {r.status_code} {r.json().get('error', {}).get('message', '')[:120] if r.headers.get('content-type', '').startswith('application/json') else ''}")
+    raise RuntimeError("Gemini failed:\n" + "\n".join(errs))
 
 
 def _clean(s):
