@@ -2,3 +2,6 @@ numpy
 soundfile
 kokoro-onnx
 pillow
+requests
+google-api-python-client
+google-auth-oauthlib

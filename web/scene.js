@@ -85,7 +85,7 @@ scene.add(ribbon(7.4, 0.01, 0x2a3138, D0, D1)); scene.add(ribbon(0.16, 0.02, 0xe
 { const r = rng(11); const p = pathAt(D_SAND); const g = new THREE.Group();
   const patch = new THREE.Mesh(new THREE.CircleGeometry(2.1, 7), mat(0xdcb97f, { flatShading: true })); patch.rotation.x = -Math.PI / 2; patch.scale.set(1.5, 1.0, 1); patch.position.y = 0.035; patch.receiveShadow = true; g.add(patch);
   for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.CircleGeometry(0.25 + r() * 0.45, 6), mat(0xd1ac72)); b.rotation.x = -Math.PI / 2; b.position.set((r() - .5) * 4.4, 0.04, (r() - .5) * 3); g.add(b); }
-  g.position.set(p.x, 0, p.z); g.rotation.y = -p.h; scene.add(g); }
+  g.position.set(p.x, 0, p.z); g.rotation.y = -p.h; scene.add(g); window.__patch = g; }
 
 // trees
 { const r = rng(5), cones = new THREE.InstancedMesh(new THREE.ConeGeometry(1.15, 3.2, 6), new THREE.MeshStandardMaterial({ flatShading: true, roughness: .9 }), 170),
@@ -182,12 +182,13 @@ function makeBolt() {
   return { root, eyes, pups, cavity, lower };
 }
 const MOODS = { ride: { e: 1, p: 1 }, slip_in: { e: 1.25, p: 0.7 }, slip: { e: 1.5, p: 0.5, m: 0.12 }, after: { e: 0.85, p: 1 }, intro: { e: 1, p: 1 }, lesson1: { e: 1, p: 1 }, lesson2: { e: 1.1, p: 1 }, lesson3: { e: 1, p: 1 }, outro: { e: 0.55, p: 1, m: 0.06 } };
+let SCREEN_TITLE = 'KEY TIP  |  SAND ON A BEND';
 const TIPS = ['Slow down BEFORE the bend', 'Eyes on the EXIT', 'Sand? Stay upright. No hard brake.'];
 function drawScreen(active) {
   const g = screenCtx; g.clearRect(0, 0, 1024, 600);
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   rr(14, 14, 996, 572, 38); g.fillStyle = 'rgba(6,18,26,0.92)'; g.fill(); g.lineWidth = 7; g.strokeStyle = '#7fe7ff'; g.stroke();
-  g.fillStyle = '#7fe7ff'; g.font = '700 32px Poppins'; g.fillText('KEY TIP  |  SAND ON A BEND', 56, 86);
+  g.fillStyle = '#7fe7ff'; g.font = '700 32px Poppins'; g.fillText(SCREEN_TITLE, 56, 86);
   TIPS.forEach((txt, i) => { const y = 150 + i * 140, on = active === i + 1;
     if (on) { rr(40, y - 6, 944, 112, 26); g.fillStyle = 'rgba(127,231,255,0.18)'; g.fill(); }
     g.beginPath(); g.arc(104, y + 50, 34, 0, 7); g.fillStyle = on ? '#7fe7ff' : 'rgba(255,255,255,0.18)'; g.fill();
@@ -227,6 +228,8 @@ function tankWorld(b) { b.root.updateMatrixWorld(true); return b.lean.localToWor
 
 window.initStory = async (story) => {
   ST = story;
+  if (ST.screen) { SCREEN_TITLE = ST.screen.title; ST.screen.tips.forEach((x, i) => { TIPS[i] = x; }); }
+  if (ST.patch_color) window.__patch.traverse(o => { if (o.material) o.material.color.set(ST.patch_color); });
   const img = new Image(); img.src = 'mascot.jpg'; await img.decode();
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.drawImage(img, 0, 0, 256, 256);
   const id = g.getImageData(0, 0, 256, 256); for (let i = 0; i < id.data.length; i += 4) { const l = id.data[i]; id.data[i] = id.data[i + 1] = id.data[i + 2] = 255; id.data[i + 3] = l > 120 ? 255 : 0; }
@@ -326,7 +329,7 @@ window.renderAt = (t) => {
 
   camera.position.copy(camPos); camera.lookAt(camLook);
   const liS = lineAt(t), spk = liS >= 0 ? (L[liS].speaker || 'S') : 'S';
-  if (skPos) { bolt.root.visible = true; bolt.root.position.set(skPos.x, skPos.y + 0.05 * Math.sin(t * 2.2), skPos.z);
+  if (skPos && ST.bolt) { bolt.root.visible = true; bolt.root.position.set(skPos.x, skPos.y + 0.05 * Math.sin(t * 2.2), skPos.z);
     bolt.root.rotation.y = Math.atan2(-(camPos.z - skPos.z), camPos.x - skPos.x);
     const mo = MOODS[liS >= 0 ? L[liS].scene : 'ride'] || MOODS.ride;
     const amp = spk === 'S' ? ((ST.mouth && ST.mouth[Math.floor(t * 30)]) || 0) : 0;

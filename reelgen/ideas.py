@@ -1,0 +1,73 @@
+"""Write new reel scripts with the free Gemini API, in the exact format the renderer needs."""
+import datetime
+import json
+import re
+
+import requests
+
+from . import env
+
+# Each hazard changes the patch colour and the prop screen title. The animation is the same bend scene.
+HAZARDS = {
+    "sand": ("#dcb97f", "SAND ON A BEND"),
+    "gravel": ("#9a948a", "GRAVEL ON A BEND"),
+    "wet leaves": ("#8a5a2b", "WET LEAVES ON A BEND"),
+    "oil patch": ("#3a3a4a", "OIL ON A BEND"),
+    "mud": ("#6b4a2f", "MUD ON A BEND"),
+}
+SCENES = ["ride", "slip_in", "slip", "after", "intro", "lesson1", "lesson2", "lesson3", "outro"]
+MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+
+PROMPT = """You write short Instagram Reels and YouTube Shorts scripts for a calm animated biker channel.
+Format: a narrator tells a short story. A rider named Arjun has a small incident on a bend because of a slippery
+patch ({hazard}). Then the narrator explains what he should have done.
+Return ONLY JSON with these keys:
+ "hook_type": one of "outcome_first", "question", "warning"
+ "caption": post caption, max 200 characters, plain words
+ "hashtags": 5 hashtags
+ "tips": exactly 3 short tips for an on-screen card, each max 34 characters
+ "lines": exactly 9 objects, in this exact order of "scene": {scenes}
+   each has "text" (max 12 words, spoken aloud, simple words) and "emph" (1 or 2 words from the text to highlight).
+Rules: line 1 (scene ride) is the hook and must grab attention in the first second, naming the outcome.
+Line 3 (slip) is 2 to 4 words. Lines 6, 7, 8 (lesson1, lesson2, lesson3) match the 3 tips in order.
+Line 9 (outro) is a short follow call. Tone: calm, friendly, never scary or graphic. Nobody is badly hurt.
+Do not use em dashes. Do not give medical or legal advice. Riding advice must be standard safe-riding practice.
+{guidance}"""
+
+
+def _call(prompt):
+    key = env.get("GEMINI_API_KEY", required=True)
+    last = None
+    for m in ([env.get("GEMINI_MODEL")] if env.get("GEMINI_MODEL") else MODELS):
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                          params={"key": key}, timeout=90,
+                          json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
+        if r.status_code == 200:
+            txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(re.sub(r"^```json|```$", "", txt.strip()))
+        last = f"{m}: {r.status_code} {r.text[:200]}"
+    raise RuntimeError("Gemini failed: " + str(last))
+
+
+def _clean(s):
+    return s.replace("\u2014", ",").replace("\u2013", ",").strip()
+
+
+def generate(n, guidance="", avoid=()):
+    """Return n reel script dicts. `guidance` carries what the learning step found works best."""
+    out, day = [], datetime.date.today().strftime("%Y%m%d")
+    pool = [h for h in HAZARDS if h not in avoid] or list(HAZARDS)
+    for i in range(n):
+        hz = pool[i % len(pool)]
+        d = _call(PROMPT.format(hazard=hz, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
+        assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"
+        color, title = HAZARDS[hz]
+        lines = [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": l.get("emph", [])} for k, l in enumerate(d["lines"])]
+        lines[2]["gap"] = 1.9
+        lines[4]["gap"] = 0.7
+        out.append({
+            "id": f"reel_{day}_{datetime.datetime.now().strftime('%H%M%S')}_{i}", "style": "lowpoly3d", "animation": "narrator_only_v1",
+            "hook_type": d.get("hook_type", ""), "topic": hz, "title": title.title(), "caption": _clean(d["caption"]),
+            "hashtags": d["hashtags"], "patch_color": color, "screen": {"title": "KEY TIP  |  " + title, "tips": [_clean(t) for t in d["tips"]]},
+            "voices": {"S": {"name": "am_michael", "speed": 1.1}}, "lines": lines})
+    return out
