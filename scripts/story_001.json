@@ -1,0 +1,21 @@
+{
+  "id": "story_001",
+  "style": "lowpoly3d",
+  "topic": "sand on a bend",
+  "title": "Sand on a bend",
+  "caption": "Sand on a bend can slide your front wheel away. Slow down before the bend, look at the exit, and never grab the brake on sand. Follow for daily riding tips.",
+  "hashtags": ["#biker", "#ridesafe", "#motorcycle", "#ridingtips", "#bikelife"],
+  "lines": [
+    { "speaker": "S", "text": "This is Arjun. I ride on his tank, so I see everything.", "emph": ["everything"] },
+    { "speaker": "S", "text": "Same road home. Same turn. He has taken it a thousand times.", "emph": ["thousand"] },
+    { "speaker": "S", "text": "But today, the wind had blown sand across the bend.", "emph": ["sand"] },
+    { "speaker": "S", "text": "He saw it late, and grabbed the front brake mid-turn.", "emph": ["front", "brake"] },
+    { "speaker": "S", "text": "And the front wheel slid away.", "emph": ["slid"], "gap": 2.4 },
+    { "speaker": "S", "text": "He was okay. Only his pride got scratched.", "emph": ["okay"], "gap": 0.7 },
+    { "speaker": "A", "text": "What did I do wrong, Bolt?", "emph": ["wrong"], "gap": 1.5 },
+    { "speaker": "S", "text": "First, slow down before the bend, not in it.", "emph": ["slow", "before"] },
+    { "speaker": "S", "text": "Second, look at the exit, where you want to go.", "emph": ["exit"] },
+    { "speaker": "S", "text": "Third, on sand, stay upright and ease off the throttle. Do not grab the brake.", "emph": ["sand", "upright"] },
+    { "speaker": "S", "text": "Ride safe. Follow for more.", "emph": ["safe"] }
+  ]
+}
