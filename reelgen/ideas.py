@@ -81,6 +81,14 @@ def _call(prompt):
     raise RuntimeError("Gemini failed:\n" + "\n".join(errs[-6:]))
 
 
+def _emph(e):
+    if not e:
+        return []
+    if isinstance(e, str):
+        e = e.replace(',', ' ').split()
+    return [str(x) for x in e][:2]
+
+
 def _clean(s):
     return s.replace("\u2014", ",").replace("\u2013", ",").strip()
 
@@ -94,12 +102,12 @@ def generate(n, guidance="", avoid=()):
         d = _call(PROMPT.format(hazard=hz, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
         assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"
         color, title = HAZARDS[hz]
-        lines = [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": l.get("emph", [])} for k, l in enumerate(d["lines"])]
+        lines = [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]
         lines[2]["gap"] = 1.9
         lines[4]["gap"] = 0.7
         out.append({
             "id": f"reel_{day}_{datetime.datetime.now().strftime('%H%M%S')}_{i}", "style": "lowpoly3d", "animation": "narrator_only_v1",
             "hook_type": d.get("hook_type", ""), "topic": hz, "title": title.title(), "caption": _clean(d["caption"]),
-            "hashtags": d["hashtags"], "patch_color": color, "screen": {"title": "KEY TIP  |  " + title, "tips": [_clean(t) for t in d["tips"]]},
+            "hashtags": (d["hashtags"].split() if isinstance(d["hashtags"], str) else list(d["hashtags"])), "patch_color": color, "screen": {"title": "KEY TIP  |  " + title, "tips": [_clean(t) for t in d["tips"]]},
             "voices": {"S": {"name": "am_michael", "speed": 1.1}}, "lines": lines})
     return out
