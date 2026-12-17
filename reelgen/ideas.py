@@ -16,7 +16,7 @@ HAZARDS = {
     "mud": ("#6b4a2f", "MUD ON A BEND"),
 }
 SCENES = ["ride", "slip_in", "slip", "after", "intro", "lesson1", "lesson2", "lesson3", "outro"]
-MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+MODELS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.7-flash", "gemini-3.8-flash"]
 
 PROMPT = """You write short Instagram Reels and YouTube Shorts scripts for a calm animated biker channel.
 Format: a narrator tells a short story. A rider named Arjun has a small incident on a bend because of a slippery
@@ -46,7 +46,7 @@ def _models(key):
             for m in r.json().get("models", []):
                 n = m["name"].split("/")[-1]
                 if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n \
-                        and not any(x in n for x in ("image", "tts", "live", "audio", "thinking", "exp", "preview", "lite")):
+                        and not any(x in n for x in ("image", "tts", "live", "audio", "thinking", "exp", "preview", "lite", "omni")):
                     out.append(n)
     except Exception:
         pass
@@ -56,9 +56,11 @@ def _models(key):
 
 
 def _call(prompt):
+    import time
     key = env.get("GEMINI_API_KEY", required=True)
     errs = []
-    for m in _models(key)[:6]:
+    ms = _models(key)[:6]
+    for m in [x for _ in range(4) for x in ms]:
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                               params={"key": key}, timeout=50,
@@ -73,8 +75,10 @@ def _call(prompt):
             except Exception as e:
                 errs.append(f"{m}: bad reply {e}")
                 continue
+        if r.status_code in (429, 503):
+            time.sleep(8)
         errs.append(f"{m}: {r.status_code} {r.json().get('error', {}).get('message', '')[:120] if r.headers.get('content-type', '').startswith('application/json') else ''}")
-    raise RuntimeError("Gemini failed:\n" + "\n".join(errs))
+    raise RuntimeError("Gemini failed:\n" + "\n".join(errs[-6:]))
 
 
 def _clean(s):
