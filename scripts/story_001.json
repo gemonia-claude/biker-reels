@@ -1,21 +1,22 @@
 {
   "id": "story_001",
   "style": "lowpoly3d",
+  "animation": "bolt_toothy_v1",
+  "hook_type": "outcome_first",
   "topic": "sand on a bend",
   "title": "Sand on a bend",
-  "caption": "Sand on a bend can slide your front wheel away. Slow down before the bend, look at the exit, and never grab the brake on sand. Follow for daily riding tips.",
+  "caption": "One patch of sand can slide your front wheel away. Slow down before the bend, look at the exit, never grab the brake on sand. Follow for daily riding tips.",
   "hashtags": ["#biker", "#ridesafe", "#motorcycle", "#ridingtips", "#bikelife"],
+  "voices": { "S": { "name": "am_michael", "speed": 1.1 }, "A": { "name": "am_liam", "speed": 1.08 } },
   "lines": [
-    { "speaker": "S", "text": "This is Arjun. I ride on his tank, so I see everything.", "emph": ["everything"] },
-    { "speaker": "S", "text": "Same road home. Same turn. He has taken it a thousand times.", "emph": ["thousand"] },
-    { "speaker": "S", "text": "But today, the wind had blown sand across the bend.", "emph": ["sand"] },
-    { "speaker": "S", "text": "He saw it late, and grabbed the front brake mid-turn.", "emph": ["front", "brake"] },
-    { "speaker": "S", "text": "And the front wheel slid away.", "emph": ["slid"], "gap": 2.4 },
-    { "speaker": "S", "text": "He was okay. Only his pride got scratched.", "emph": ["okay"], "gap": 0.7 },
-    { "speaker": "A", "text": "What did I do wrong, Bolt?", "emph": ["wrong"], "gap": 1.5 },
-    { "speaker": "S", "text": "First, slow down before the bend, not in it.", "emph": ["slow", "before"] },
-    { "speaker": "S", "text": "Second, look at the exit, where you want to go.", "emph": ["exit"] },
-    { "speaker": "S", "text": "Third, on sand, stay upright and ease off the throttle. Do not grab the brake.", "emph": ["sand", "upright"] },
-    { "speaker": "S", "text": "Ride safe. Follow for more.", "emph": ["safe"] }
+    { "scene": "ride", "speaker": "S", "text": "This tiny patch of sand wrecked Arjun's bike.", "emph": ["sand", "wrecked"] },
+    { "scene": "slip_in", "speaker": "S", "text": "He took this bend daily. Today, he grabbed the front brake.", "emph": ["front", "brake"] },
+    { "scene": "slip", "speaker": "S", "text": "Front wheel gone.", "emph": ["gone"], "gap": 1.9 },
+    { "scene": "after", "speaker": "S", "text": "He was fine. His pride, not so much.", "emph": ["fine"] },
+    { "scene": "intro", "speaker": "A", "text": "Bolt, what did I do wrong?", "emph": ["wrong"], "gap": 0.9 },
+    { "scene": "lesson1", "speaker": "S", "text": "One. Slow down before the bend.", "emph": ["slow"] },
+    { "scene": "lesson2", "speaker": "S", "text": "Two. Eyes on the exit.", "emph": ["exit"] },
+    { "scene": "lesson3", "speaker": "S", "text": "Three. On sand, stay upright. Never grab the brake.", "emph": ["upright", "Never"] },
+    { "scene": "outro", "speaker": "S", "text": "Follow for more.", "emph": ["Follow"] }
   ]
 }

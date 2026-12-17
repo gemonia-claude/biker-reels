@@ -55,12 +55,12 @@ def synth(script, cache_dir):
 
 
 def timeline(script, wavs):
-    t, lines = 1.3, []
+    t, lines = 0.45, []
     for l, w in zip(script["lines"], wavs):
         d = len(w) / SR
         lines.append({**l, "start": round(t, 3), "end": round(t + d, 3)})
-        t += d + l.get("gap", 0.5)
-    total = t - script["lines"][-1].get("gap", 0.5) + 1.6
+        t += d + l.get("gap", 0.3)
+    total = t - script["lines"][-1].get("gap", 0.3) + 1.0
     return lines, round(total, 2)
 
 
@@ -141,7 +141,7 @@ def run(script_path):
         i = int(l["start"] * SR)
         voice[i:i + len(w)] += w
     voice /= max(1e-6, np.abs(voice).max()) / 0.85
-    mix = voice + 0.16 * make_music(total + 1)[: len(voice)] + 0.35 * make_sfx(total + 1, lines[4]["start"])[: len(voice)]
+    mix = voice + 0.16 * make_music(total + 1)[: len(voice)] + 0.35 * make_sfx(total + 1, next(l["start"] for l in lines if l["scene"] == "slip"))[: len(voice)]
     mix /= max(1.0, np.abs(mix).max() / 0.95)
     wav_path = os.path.join(outdir, rid + ".mix.wav")
     sf.write(wav_path, mix[: int(total * SR)].astype(np.float32), SR)
@@ -159,8 +159,15 @@ def run(script_path):
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", wav_path, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
                            "-movflags", "+faststart", final])
+    words = sum(len(l["text"].split()) for l in lines)
+    speech = sum(len(w) for w in wavs) / SR
+    vo = script.get("voices", DEFAULT_VOICES)
+    tags = {"style": script.get("style", "lowpoly3d"), "animation": script.get("animation", "bolt_toothy_v1"),
+            "pace_wpm": round(words / speech * 60), "voice": vo["S"]["name"], "voice_speed": vo["S"].get("speed"),
+            "music": "ambient_aminor_v1", "hook_type": script.get("hook_type", ""), "hook": lines[0]["text"],
+            "topic": script.get("topic", ""), "duration_s": total}
     meta = {"id": rid, "style": script.get("style", "lowpoly3d"), "topic": script.get("topic", ""), "title": script.get("title", ""),
-            "caption": script.get("caption", ""), "hashtags": script.get("hashtags", []), "duration": total,
+            "caption": script.get("caption", ""), "hashtags": script.get("hashtags", []), "duration": total, "tags": tags,
             "file": os.path.basename(final), "created": time.strftime("%Y-%m-%d %H:%M:%S")}
     json.dump(meta, open(os.path.join(outdir, rid + ".meta.json"), "w"), indent=2)
     os.remove(silent)

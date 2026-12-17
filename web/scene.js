@@ -168,15 +168,20 @@ let bolt, screenMesh, screenCtx, screenTex, lastTip = -1;
 function makeBolt() {
   const root = new THREE.Group();
   const dome = new THREE.Mesh(new THREE.IcosahedronGeometry(0.36, 1), mat(0xffc23d, { emissive: 0x3a2a00 })); dome.scale.set(1.05, 0.95, 1); dome.castShadow = true; root.add(dome);
-  const face = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.3, 0.46), mat(0x0f161d, { roughness: 0.25, metalness: 0.3 })); face.position.set(0.36, -0.02, 0); root.add(face);
-  const eyes = []; for (const z of [-0.1, 0.1]) { const e = new THREE.Mesh(new THREE.CircleGeometry(0.058, 12), new THREE.MeshBasicMaterial({ color: 0x7fe7ff })); e.position.set(0.426, 0.04, z); e.rotation.y = Math.PI / 2; root.add(e); eyes.push(e); }
-  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.02, 0.16), new THREE.MeshBasicMaterial({ color: 0x7fe7ff })); mouth.position.set(0.427, -0.085, 0); root.add(mouth);
+  const white = new THREE.MeshBasicMaterial({ color: 0xffffff }), black = new THREE.MeshBasicMaterial({ color: 0x0a0a0a });
+  const eyes = [], pups = [];
+  for (const z of [-0.15, 0.15]) { const g = new THREE.Group(); g.position.set(0.3, 0.17, z); const ball = new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 10), white); const pu = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), black); pu.position.set(0.1, 0, 0); g.add(ball, pu); root.add(g); eyes.push(g); pups.push(pu); }
+  const mouth = new THREE.Group(); mouth.position.set(0.355, -0.07, 0); root.add(mouth);
+  const cavity = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1, 0.36), new THREE.MeshBasicMaterial({ color: 0x1a0606 })); mouth.add(cavity);
+  const toothM = new THREE.MeshBasicMaterial({ color: 0xfaf6e8 }); const lower = new THREE.Group(); mouth.add(lower);
+  for (const z of [-0.13, -0.065, 0, 0.065, 0.13]) { const u = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.055, 0.055), toothM); u.position.set(0.012, -0.027, z); mouth.add(u); const l = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.055), toothM); l.position.set(0.012, 0, z); lower.add(l); }
   for (const z of [-1, 1]) { const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 8), mat(0xff7a3d)); ear.rotation.x = Math.PI / 2; ear.position.set(-0.02, -0.02, 0.37 * z); root.add(ear); }
   const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.2, 5), mat(0x9aa3ad)); ant.position.set(-0.05, 0.42, 0); root.add(ant);
-  const tip = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), new THREE.MeshBasicMaterial({ color: 0x7fe7ff })); tip.position.set(-0.05, 0.54, 0); root.add(tip);
-  root.scale.setScalar(1.15);
-  return { root, eyes, mouth };
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); tip.position.set(-0.05, 0.54, 0); root.add(tip);
+  root.scale.setScalar(1.2);
+  return { root, eyes, pups, cavity, lower };
 }
+const MOODS = { ride: { e: 1, p: 1 }, slip_in: { e: 1.25, p: 0.7 }, slip: { e: 1.5, p: 0.5, m: 0.12 }, after: { e: 0.85, p: 1 }, intro: { e: 1, p: 1 }, lesson1: { e: 1, p: 1 }, lesson2: { e: 1.1, p: 1 }, lesson3: { e: 1, p: 1 }, outro: { e: 0.55, p: 1, m: 0.06 } };
 const TIPS = ['Slow down BEFORE the bend', 'Eyes on the EXIT', 'Sand? Stay upright. No hard brake.'];
 function drawScreen(active) {
   const g = screenCtx; g.clearRect(0, 0, 1024, 600);
@@ -228,7 +233,7 @@ window.initStory = async (story) => {
   g.putImageData(id, 0, 0); stickerTex = new THREE.CanvasTexture(c);
   riderA = makeRider(); riderB = makeRider(); scene.add(bikeA.root, bikeB.root, riderA.root, riderB.root);
   await document.fonts.load('700 40px Poppins'); await document.fonts.ready; bolt = makeBolt(); scene.add(bolt.root); makeScreen();
-  const L = ST.lines; ST.T = { ride0: 0, slipIn: L[3].start, slip: L[4].start, after: L[5].start, intro: L[6].start, lesson: L[7].start, l8: L[8].start, l9: L[9].start, outro: L[10].start, end: ST.total };
+  const L = ST.lines; const S0 = (n) => L.find(l => l.scene === n).start; ST.T = { ride0: 0, slipIn: S0('slip_in'), slip: S0('slip'), after: S0('after'), intro: S0('intro'), lesson: S0('lesson1'), l8: S0('lesson2'), l9: S0('lesson3'), outro: S0('outro'), end: ST.total };
 };
 
 function lineAt(t) { let cur = -1; ST.lines.forEach((l, i) => { if (l.start - 0.15 <= t) cur = i; }); return cur; }
@@ -242,7 +247,7 @@ window.renderAt = (t) => {
   if (showA) {
     // ---- story bike
     const slipT = T.slip; let d, v, lean, pitch = 0, bikeFell = t >= slipT;
-    const dAt = (tt) => tt < T.slipIn ? lerp(0, 41, tt / T.slipIn) : lerp(41, D_SAND - 0.3, 1 - Math.pow(1 - clamp((tt - T.slipIn) / (slipT - T.slipIn)), 1.6));
+    const dAt = (tt) => tt < T.slipIn ? lerp(16, 41, tt / T.slipIn) : lerp(41, D_SAND - 0.3, 1 - Math.pow(1 - clamp((tt - T.slipIn) / (slipT - T.slipIn)), 1.6));
     const tc = Math.min(t, slipT); d = dAt(tc); v = (dAt(Math.min(tc + 0.05, slipT)) - dAt(Math.max(tc - 0.05, 0))) / 0.1;
     const brakeT = T.slipIn + 0.55 * (slipT - T.slipIn); const braking = t > brakeT && t < slipT;
     pitch = -0.11 * sm((tc - brakeT) / 0.4); lean = leanAt(d, Math.max(v, 2.5)) + 0.06 * sm((tc - brakeT) / 0.4);
@@ -259,7 +264,7 @@ window.renderAt = (t) => {
       tmpFrame.position.set(pS.x, 0, pS.z); tmpFrame.rotation.y = -hS; tmpFrame.updateMatrixWorld(); const fp = tmpFrame.localToWorld(V(-3.2, 2.8, -11.8));
       camPos = orb.lerp(fp, wB); camLook = V(bp.x, 1.0, bp.z).lerp(tmpFrame.localToWorld(V(-0.5, 0.6, 0)), wB); focus.set(bp.x, 0, bp.z); skPos = tankWorld(bikeA);
     } else {
-      const tau = (t - slipT) * 0.45; const dB = slideD(tau, AB), dR = slideD(tau, AR);
+      const tau = (t - slipT) * 0.65; const dB = slideD(tau, AB), dR = slideD(tau, AR);
       const spin = 0.7 * sm(tau / 2.2) * (-1); const slideAng = -hS + spin;
       const bPos = V(pS.x, 0, pS.z).addScaledVector(tan, dB); const lat = V(-Math.sin(hS), 0, Math.cos(hS)); // right side
       bikeA.root.position.copy(bPos); bikeA.root.rotation.y = slideAng; bikeA.root.position.y = 0;
@@ -304,7 +309,7 @@ window.renderAt = (t) => {
   } else {
     // ---- lesson replay: gentle, correct line
     const k = [T.lesson, T.l8, T.l9, T.outro, T.end];
-    const dk = [20, 36, 50.5, 78, 120]; let d = dk[0];
+    const dk = [24, 33, 44, 66, 100]; let d = dk[0];
     for (let i = 0; i < 4; i++) if (t >= k[i]) d = lerp(dk[i], dk[i + 1], clamp((t - k[i]) / (k[i + 1] - k[i])));
     // soften the corners of the speed profile
     const dd = (tt) => { let x = dk[0]; for (let i = 0; i < 4; i++) if (tt >= k[i]) x = lerp(dk[i], dk[i + 1], clamp((tt - k[i]) / (k[i + 1] - k[i]))); return x; };
@@ -316,18 +321,23 @@ window.renderAt = (t) => {
     tmpFrame.position.set(bp.x, 0, bp.z); tmpFrame.rotation.y = -hp; tmpFrame.updateMatrixWorld();
     const far = 1 + 1.2 * sm((t - T.outro) / (T.end - T.outro));
     camPos = tmpFrame.localToWorld(V(-6.8 * far, 2.3 + 0.8 * (far - 1), -5.0 * far)); camLook = tmpFrame.localToWorld(V(1.2, 0.95, 0)); focus.set(bp.x, 0, bp.z); skPos = tankWorld(bikeB);
-    guide.visible = t >= T.lesson + 1.0; ring.visible = t >= T.l8 && t < T.outro; ring.material.opacity = 0.55 + 0.35 * Math.sin(t * 3) ; ring.scale.setScalar(1 + 0.06 * Math.sin(t * 3));
+    guide.visible = t >= T.lesson + 0.4; ring.visible = t >= T.l8 && t < T.outro; ring.material.opacity = 0.55 + 0.35 * Math.sin(t * 3) ; ring.scale.setScalar(1 + 0.06 * Math.sin(t * 3));
   }
 
   camera.position.copy(camPos); camera.lookAt(camLook);
   const liS = lineAt(t), spk = liS >= 0 ? (L[liS].speaker || 'S') : 'S';
   if (skPos) { bolt.root.visible = true; bolt.root.position.set(skPos.x, skPos.y + 0.05 * Math.sin(t * 2.2), skPos.z);
     bolt.root.rotation.y = Math.atan2(-(camPos.z - skPos.z), camPos.x - skPos.x);
+    const mo = MOODS[liS >= 0 ? L[liS].scene : 'ride'] || MOODS.ride;
     const amp = spk === 'S' ? ((ST.mouth && ST.mouth[Math.floor(t * 30)]) || 0) : 0;
-    bolt.mouth.scale.set(1, 0.5 + 5 * amp, 0.7 + 0.6 * amp);
-    const wide = liS === 4 ? 1.35 : 1, blink = (t % 3.4) < 0.12 ? 0.1 : 1; for (const e of bolt.eyes) e.scale.set(wide, blink * wide, 1);
+    const open = clamp(0.03 + 0.2 * amp + (mo.m || 0), 0, 0.26);
+    bolt.cavity.scale.y = open; bolt.cavity.position.y = -open / 2; bolt.lower.position.y = -open + 0.02;
+    const blink = (t % 3.1) < 0.1 ? 0.12 : 1;
+    for (const e of bolt.eyes) e.scale.set(1, mo.e * blink, 1);
+    const px = 0.03 * Math.sin(t * 1.7), py = 0.02 * Math.sin(t * 2.3);
+    for (const p of bolt.pups) { p.position.set(0.1, py, px); p.scale.setScalar(mo.p); }
   } else bolt.root.visible = false;
-  const tipN = (showB && liS >= 7 && liS <= 9) ? liS - 6 : 0;
+  const scN = liS >= 0 ? L[liS].scene : ''; const tipN = showB ? ({ lesson1: 1, lesson2: 2, lesson3: 3 }[scN] || 0) : 0;
   if (tipN > 0 && tipN !== lastTip) { drawScreen(tipN); lastTip = tipN; }
   const so = showB ? sm((t - T.lesson) / 0.6) * (1 - sm((t - (T.outro - 0.3)) / 0.5)) : 0;
   screenMesh.visible = so > 0.01; screenMesh.material.opacity = so;
@@ -341,7 +351,7 @@ window.renderAt = (t) => {
   if (li >= 0) { const l = L[li], a = clamp((t - l.start + 0.15) / 0.3), b = clamp((l.end + 0.35 - t) / 0.35); op = Math.min(a, li === L.length - 1 ? 1 : b);
     const em = new Set((l.emph || []).map(s => s.toLowerCase())); html = l.text.split(' ').map(w => em.has(w.toLowerCase().replace(/[.,!?']/g, '')) ? `<span class="e">${w}</span>` : w).join(' '); }
   if (capEl.innerHTML !== html) capEl.innerHTML = html; capEl.className = (li >= 0 && L[li].speaker === 'A') ? 'a' : ''; capEl.style.opacity = op; capEl.style.transform = `translateY(${(1 - op) * 10}px)`;
-  let f = Math.max(1 - clamp(t / 0.9), clamp((t - (T.end - 0.8)) / 0.8)); const cut = T.lesson; f = Math.max(f, 1 - clamp(Math.abs(t - cut) / 0.4));
+  let f = Math.max(1 - clamp(t / 0.5), clamp((t - (T.end - 0.8)) / 0.8)); const cut = T.lesson; f = Math.max(f, 1 - clamp(Math.abs(t - cut) / 0.4));
   fadeEl.style.opacity = f;
   mascotEl.style.opacity = 0;
 };
