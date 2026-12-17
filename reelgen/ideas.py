@@ -27,7 +27,7 @@ Return ONLY JSON with these keys:
  "hashtags": 5 hashtags
  "tips": exactly 3 short tips for an on-screen card, each max 34 characters
  "lines": exactly 9 objects, in this exact order of "scene": {scenes}
-   each has "text" (max 12 words, spoken aloud, simple words) and "emph" (1 or 2 words from the text to highlight).
+   each has "text" (max 8 words, spoken aloud, simple words) and "emph" (1 or 2 words from the text to highlight).
 Rules: line 1 (scene ride) is the hook and must grab attention in the first second, naming the outcome.
 Line 3 (slip) is 2 to 4 words. Lines 6, 7, 8 (lesson1, lesson2, lesson3) match the 3 tips in order.
 Line 9 (outro) is a short follow call. Tone: calm, friendly, never scary or graphic. Nobody is badly hurt.
