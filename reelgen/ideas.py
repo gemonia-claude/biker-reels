@@ -51,16 +51,21 @@ def _models(key):
     except Exception:
         pass
     out.sort(reverse=True)
-    return out + MODELS
+    pref = [m for m in MODELS if m in out]
+    return pref + [m for m in out if m not in pref] + [m for m in MODELS if m not in out]
 
 
 def _call(prompt):
     key = env.get("GEMINI_API_KEY", required=True)
     errs = []
     for m in _models(key)[:6]:
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                          params={"key": key}, timeout=90,
-                          json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                              params={"key": key}, timeout=50,
+                              json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
+        except Exception as e:
+            errs.append(f"{m}: {type(e).__name__}")
+            continue
         if r.status_code == 200:
             try:
                 txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
