@@ -20,6 +20,7 @@ HAZARDS = {
     "rain puddle": ("#4f6f86", "PUDDLE ON A BEND"),
     "pine needles": ("#7a5b34", "PINE NEEDLES ON A BEND"),
 }
+STYLES = ["lowpoly3d", "bright_day", "neon_wire"]
 SCENES = ["ride", "slip_in", "slip", "after", "intro", "lesson1", "lesson2", "lesson3", "outro"]
 MODELS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.7-flash", "gemini-3.8-flash"]
 
@@ -131,7 +132,7 @@ def trending():
     return ""
 
 
-def generate(n, guidance="", avoid=(), prefer=()):
+def generate(n, guidance="", avoid=(), prefer=(), styles=None):
     """Return n reel script dicts. `guidance` carries what the learning step found works best."""
     out, day = [], datetime.date.today().strftime("%Y%m%d")
     import random
@@ -150,7 +151,7 @@ def generate(n, guidance="", avoid=(), prefer=()):
         lines[2]["gap"] = 1.9
         lines[4]["gap"] = 0.7
         out.append({
-            "id": f"reel_{day}_{datetime.datetime.now().strftime('%H%M%S')}_{i}", "style": "lowpoly3d", "animation": "narrator_only_v1",
+            "id": f"reel_{day}_{datetime.datetime.now().strftime('%H%M%S')}_{i}", "style": (styles[i] if styles else "lowpoly3d"), "animation": (styles[i] if styles else "lowpoly3d") + "_narrator_v1",
             "hook_type": d.get("hook_type", ""), "topic": hz, "title": title.title(), "caption": _clean(d["caption"]),
             "hashtags": (d["hashtags"].split() if isinstance(d["hashtags"], str) else list(d["hashtags"])), "patch_color": color, "screen": {"title": "KEY TIP  |  " + title, "tips": [_clean(t) for t in d["tips"]]},
             "voices": {"S": {"name": "am_michael", "speed": 1.1}}, "lines": lines})

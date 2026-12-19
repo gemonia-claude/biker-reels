@@ -31,13 +31,13 @@ const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShadin
 const box = (w, h, d, c, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, o)); m.castShadow = true; return m; };
 
 // sky
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(400, 24, 16), new THREE.ShaderMaterial({
+const skyMesh = new THREE.Mesh(new THREE.SphereGeometry(400, 24, 16), new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
   vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
   fragmentShader: `varying vec3 vP; void main(){ float h = normalize(vP).y;
     vec3 hor = vec3(.93,.55,.34), mid = vec3(.17,.35,.42), top = vec3(.035,.09,.14);
     vec3 c = mix(hor, mid, smoothstep(0., .16, h)); c = mix(c, top, smoothstep(.10, .7, h));
-    gl_FragColor = vec4(c, 1.); }` })));
+    gl_FragColor = vec4(c, 1.); }` })); scene.add(skyMesh);
 
 function glowTex(inner = 'rgba(255,200,140,1)', outer = 'rgba(255,140,60,0)') {
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
@@ -53,10 +53,10 @@ sunCore.position.copy(sunDir.clone().multiplyScalar(0.985)); sunCore.lookAt(0, 0
 // stars
 { const r = rng(7), p = []; for (let i = 0; i < 140; i++) { const a = r() * Math.PI * 2, e = 0.25 + r() * 1.1; p.push(Math.cos(a) * Math.cos(e) * 380, Math.sin(e) * 380, Math.sin(a) * Math.cos(e) * 380); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.8, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.6 }))); }
+  window.__stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.8, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.6 })); scene.add(window.__stars); }
 
 // lights
-scene.add(new THREE.HemisphereLight(0x9fd0de, 0x2a1d14, 1.5));
+const hemi = new THREE.HemisphereLight(0x9fd0de, 0x2a1d14, 1.5); scene.add(hemi);
 const key = new THREE.DirectionalLight(0xffa766, 2.4); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048); const sc = key.shadow.camera; sc.left = -12; sc.right = 12; sc.top = 12; sc.bottom = -12; sc.near = 1; sc.far = 80;
 key.shadow.bias = -0.0006; key.shadow.normalBias = 0.04; scene.add(key, key.target);
@@ -226,6 +226,38 @@ function placeBike(b, d, lean, pitch, spinD) {
 
 function tankWorld(b) { b.root.updateMatrixWorld(true); return b.lean.localToWorld(V(0.35, 1.5, 0)); }
 
+
+// ------------------------------------------------------------------ look themes (same story, different style)
+function applyTheme(style) {
+  if (style === 'bright_day') {
+    skyMesh.material = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: 'varying vec3 vP; void main(){ float h = normalize(vP).y; vec3 c = mix(vec3(.86,.95,1.), vec3(.30,.62,.92), smoothstep(0., .55, h)); gl_FragColor = vec4(c, 1.); }' });
+    scene.fog = new THREE.Fog(0xcfe9f7, 40, 200);
+    sun.visible = false; sunCore.visible = false; if (window.__stars) window.__stars.visible = false;
+    hemi.color.set(0xffffff); hemi.groundColor.set(0xa9c79a); hemi.intensity = 2.3;
+    key.color.set(0xfff0d0); key.intensity = 2.6; fill.intensity = 0.6;
+    renderer.toneMappingExposure = 1.0;
+    ground.material.color.set(0x7cc06a);
+  } else if (style === 'neon_wire') {
+    renderer.toneMapping = THREE.NoToneMapping;
+    scene.background = new THREE.Color(0x020308); scene.fog = new THREE.Fog(0x020308, 25, 120);
+    skyMesh.visible = false; sun.visible = false; sunCore.visible = false;
+    const cols = [0x7fe7ff, 0xff3df0, 0x7fe7ff, 0xb6ff3d], dark = 0x03040a; let n = 0;
+    scene.traverse(o => {
+      if (!o.isMesh || o === skyMesh || o === sunCore) return;
+      if (o.material && (o.material.isMeshBasicMaterial || o.material.isShaderMaterial)) return;
+      o.geometry.computeBoundingSphere();
+      const big = o.geometry.boundingSphere.radius > 60;
+      o.material = new THREE.MeshBasicMaterial({ color: dark });
+      o.castShadow = false; o.receiveShadow = false;
+      if (big || o.isInstancedMesh) return;
+      const c = cols[(n++) % cols.length];
+      o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 25), new THREE.LineBasicMaterial({ color: c, toneMapped: false })));
+    });
+    ground.material = new THREE.MeshBasicMaterial({ color: 0x03040a });
+  }
+}
 window.initStory = async (story) => {
   ST = story;
   if (ST.screen) { SCREEN_TITLE = ST.screen.title; ST.screen.tips.forEach((x, i) => { TIPS[i] = x; }); }
@@ -237,6 +269,7 @@ window.initStory = async (story) => {
   riderA = makeRider(); riderB = makeRider(); scene.add(bikeA.root, bikeB.root, riderA.root, riderB.root);
   await document.fonts.load('700 40px Poppins'); await document.fonts.ready; bolt = makeBolt(); scene.add(bolt.root); makeScreen();
   const L = ST.lines; const S0 = (n) => L.find(l => l.scene === n).start; ST.T = { ride0: 0, slipIn: S0('slip_in'), slip: S0('slip'), after: S0('after'), intro: S0('intro'), lesson: S0('lesson1'), l8: S0('lesson2'), l9: S0('lesson3'), outro: S0('outro'), end: ST.total };
+  applyTheme(ST.style); document.body.classList.add(ST.style || 'lowpoly3d');
 };
 
 function lineAt(t) { let cur = -1; ST.lines.forEach((l, i) => { if (l.start - 0.15 <= t) cur = i; }); return cur; }

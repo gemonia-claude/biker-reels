@@ -68,7 +68,7 @@ def pace_bucket(w):
 
 
 def groups(st):
-    g = {"hook": defaultdict(list), "topic": defaultdict(list), "pace": defaultdict(list), "voice": defaultdict(list), "music": defaultdict(list)}
+    g = {"hook": defaultdict(list), "topic": defaultdict(list), "pace": defaultdict(list), "voice": defaultdict(list), "music": defaultdict(list), "style": defaultdict(list)}
     for r in st["reels"].values():
         if r.get("status") != "posted" or not r.get("stats"):
             continue
@@ -78,6 +78,7 @@ def groups(st):
         g["pace"][pace_bucket(t.get("pace_wpm", 0))].append(sc)
         g["voice"][t.get("voice", "?")].append(sc)
         g["music"][t.get("music", "?")].append(sc)
+        g["style"][t.get("style", "?")].append(sc)
     return g
 
 
@@ -105,7 +106,7 @@ def guidance(st, min_reels=3):
         return ""
     bits = []
     for name, d in groups(st).items():
-        if name in ("pace", "voice", "music"):
+        if name in ("pace", "voice", "music", "style"):
             continue
         rows = sorted(((sum(v) / len(v), k, len(v)) for k, v in d.items() if len(v) >= 1), reverse=True)
         if len(rows) > 1 and rows[0][0] > 1.3 * max(rows[-1][0], 1):
@@ -117,3 +118,15 @@ def write_guidance(st):
     p = os.path.join(ROOT, "data", "guidance.txt")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(guidance(st))
+
+
+def pick_style(st, styles, explore=0.3):
+    """Try every look at least twice, then mostly repeat the best one but keep exploring."""
+    import random
+    d = groups(st)["style"]
+    counts = {s: sum(1 for r in st["reels"].values() if r.get("meta", {}).get("tags", {}).get("style") == s) for s in styles}
+    low = [s for s in styles if counts[s] < 2]
+    if low:
+        return min(low, key=lambda s: counts[s])
+    avg = {s: (sum(d[s]) / len(d[s]) if d.get(s) else 0) for s in styles}
+    return random.choice(styles) if random.random() < explore else max(styles, key=lambda s: avg[s])
