@@ -1,4 +1,43 @@
 {
-  "reels": {},
+  "reels": {
+    "reel_20261219_173506_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261219_173506_0.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261219_173506_0",
+        "style": "lowpoly3d",
+        "topic": "sand",
+        "title": "Sand On A Bend",
+        "caption": "Arjun slid on some sand today, but walked away fine. Here is how you can handle loose gravel and sand on corners.",
+        "hashtags": [
+          "#motovlog",
+          "#motorcycletips",
+          "#safepractice",
+          "#bikelife",
+          "#learntoride"
+        ],
+        "duration": 23.69,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "narrator_only_v1",
+          "pace_wpm": 205,
+          "voice": "am_michael",
+          "voice_speed": 1.1,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "Arjun slid his bike on a quiet corner.",
+          "topic": "sand",
+          "duration_s": 23.69
+        },
+        "file": "reel_20261219_173506_0.lowpoly3d.mp4",
+        "created": "2026-12-19 17:37:12"
+      },
+      "posted": {
+        "instagram": "18084367463739976",
+        "youtube": "Di_BOJcqhng"
+      },
+      "posted_at": "2026-12-19 17:38:03"
+    }
+  },
   "tg_offset": 0
 }
