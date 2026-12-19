@@ -14,6 +14,11 @@ HAZARDS = {
     "wet leaves": ("#8a5a2b", "WET LEAVES ON A BEND"),
     "oil patch": ("#3a3a4a", "OIL ON A BEND"),
     "mud": ("#6b4a2f", "MUD ON A BEND"),
+    "diesel spill": ("#4b4f6b", "DIESEL ON A BEND"),
+    "wet painted lines": ("#d8d8d8", "WET PAINT ON A BEND"),
+    "loose dust": ("#c9a77a", "DUST ON A BEND"),
+    "rain puddle": ("#4f6f86", "PUDDLE ON A BEND"),
+    "pine needles": ("#7a5b34", "PINE NEEDLES ON A BEND"),
 }
 SCENES = ["ride", "slip_in", "slip", "after", "intro", "lesson1", "lesson2", "lesson3", "outro"]
 MODELS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.7-flash", "gemini-3.8-flash"]
@@ -100,12 +105,44 @@ def _clean(s):
     return s.replace("\u2014", ",").replace("\u2013", ",").strip()
 
 
-def generate(n, guidance="", avoid=()):
+def trending():
+    """Once a day, ask Gemini (with Google Search) what Indian riders are talking about. Never blocks a reel."""
+    import os
+    p = os.path.join(env.ROOT, "data", "trending.txt")
+    today = datetime.date.today().isoformat()
+    if os.path.exists(p):
+        first, _, rest = open(p, encoding="utf-8").read().partition("\n")
+        if first == today:
+            return rest.strip()
+    try:
+        key = env.get("GEMINI_API_KEY", required=True)
+        q = ("List 3 riding safety or riding skill topics that Indian motorcycle riders are talking about on social media this week. "
+             "One short line each, plain words, no hashtags, no dashes.")
+        for m in _models(key)[:3]:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", params={"key": key}, timeout=100,
+                              json={"contents": [{"parts": [{"text": q}]}], "tools": [{"google_search": {}}]})
+            if r.status_code == 200:
+                txt = _clean(r.json()["candidates"][0]["content"]["parts"][0]["text"])[:600]
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                open(p, "w", encoding="utf-8").write(today + "\n" + txt)
+                return txt
+    except Exception as e:
+        print("trending skipped:", e)
+    return ""
+
+
+def generate(n, guidance="", avoid=(), prefer=()):
     """Return n reel script dicts. `guidance` carries what the learning step found works best."""
     out, day = [], datetime.date.today().strftime("%Y%m%d")
+    import random
     pool = [h for h in HAZARDS if h not in avoid] or list(HAZARDS)
+    best = [h for h in pool if h in prefer]
+    tr = trending()
+    if tr:
+        guidance = (guidance + " " if guidance else "") + "Trending with riders now: " + tr.replace("\n", " ") + " Tie the narration to one of these when it fits naturally."
+    random.shuffle(pool)
     for i in range(n):
-        hz = pool[i % len(pool)]
+        hz = best[0] if best and random.random() < 0.6 else pool[i % len(pool)]
         d = _call(PROMPT.format(hazard=hz, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
         assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"
         color, title = HAZARDS[hz]
