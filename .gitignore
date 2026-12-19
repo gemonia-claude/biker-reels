@@ -6,6 +6,6 @@ __pycache__/
 reel_*/
 models/
 web/node_modules/
-data/
+data/scripts/
 token.json
 client_secret.json
