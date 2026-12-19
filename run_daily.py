@@ -17,7 +17,7 @@ def make(n, st):
     guidance = open(os.path.join(ROOT, "data", "guidance.txt")).read() if os.path.exists(os.path.join(ROOT, "data", "guidance.txt")) else ""
     recent = [r["meta"]["topic"] for r in list(st["reels"].values())[-3:]]
     prefer = [t for _, t in sorted(((sum(v) / len(v), k) for k, v in stats.groups(st)["topic"].items()), reverse=True)][:2]
-    for sc in ideas.generate(n, guidance, avoid=recent, prefer=prefer, styles=[stats.pick_style(st, ideas.STYLES) for _ in range(n)]):
+    for sc in ideas.generate(n, guidance, avoid=recent, prefer=prefer, styles=[stats.pick_style(st, ideas.STYLES) for _ in range(n)], formats=[stats.pick_format(st) for _ in range(n)]):
         os.makedirs(os.path.join(ROOT, "data", "scripts"), exist_ok=True)
         sp = os.path.join(ROOT, "data", "scripts", sc["id"] + ".json")
         json.dump(sc, open(sp, "w"), indent=2)

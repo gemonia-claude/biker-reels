@@ -21,6 +21,22 @@ HAZARDS = {
     "pine needles": ("#7a5b34", "PINE NEEDLES ON A BEND"),
 }
 STYLES = ["lowpoly3d", "bright_day", "neon_wire"]
+TIP_TOPICS = ["python tricks", "windows shortcuts", "git basics", "excel tricks", "ai prompt tips", "javascript tricks",
+              "keyboard shortcuts", "phone hacks", "free tools for students", "chrome tricks", "linux commands", "study with ai"]
+TIP_PROMPT = """You write short Instagram Reels and YouTube Shorts scripts for a calm animated tips channel.
+Format: a narrator gives one useful, true, beginner friendly tip about: {topic}. The video shows a tip card with 3 steps.
+Return ONLY JSON with these keys:
+ "hook_type": one of "outcome_first", "question", "warning"
+ "title": card title, max 28 characters, plain, like "PYTHON TRICK"
+ "caption": post caption, max 200 characters, plain words
+ "hashtags": 5 hashtags
+ "tips": exactly 3 short steps for the on-screen card, each max 34 characters
+ "lines": exactly 9 objects, in this exact order of "scene": {scenes}
+   each has "text" (max 8 words, spoken aloud, simple words) and "emph" (1 or 2 words from the text to highlight).
+Meaning of the lines: ride = hook that grabs attention in the first second and names the result; slip_in = the common problem;
+slip = a 2 to 4 word punch; after = why it matters; intro = "Here is the trick"; lesson1, lesson2, lesson3 match the 3 tips in order;
+outro = short follow call. Rules: the tip must be real and correct. Calm, friendly tone. No em dashes. No hype or fake claims.
+{guidance}"""
 SCENES = ["ride", "slip_in", "slip", "after", "intro", "lesson1", "lesson2", "lesson3", "outro"]
 MODELS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.7-flash", "gemini-3.8-flash"]
 
@@ -106,10 +122,10 @@ def _clean(s):
     return s.replace("\u2014", ",").replace("\u2013", ",").strip()
 
 
-def trending():
+def trending(kind="bike"):
     """Once a day, ask Gemini (with Google Search) what Indian riders are talking about. Never blocks a reel."""
     import os
-    p = os.path.join(env.ROOT, "data", "trending.txt")
+    p = os.path.join(env.ROOT, "data", "trending.txt" if kind == "bike" else "trending_tech.txt")
     today = datetime.date.today().isoformat()
     if os.path.exists(p):
         first, _, rest = open(p, encoding="utf-8").read().partition("\n")
@@ -118,7 +134,9 @@ def trending():
     try:
         key = env.get("GEMINI_API_KEY", required=True)
         q = ("List 3 riding safety or riding skill topics that Indian motorcycle riders are talking about on social media this week. "
-             "One short line each, plain words, no hashtags, no dashes.")
+             "One short line each, plain words, no hashtags, no dashes.") if kind == "bike" else (
+            "List 3 computer tricks, coding tips, free tools or tech trends that Indian students and young people are talking about on "
+            "social media this week. One short line each, plain words, no hashtags, no dashes.")
         for m in _models(key)[:3]:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", params={"key": key}, timeout=100,
                               json={"contents": [{"parts": [{"text": q}]}], "tools": [{"google_search": {}}]})
@@ -132,7 +150,7 @@ def trending():
     return ""
 
 
-def generate(n, guidance="", avoid=(), prefer=(), styles=None):
+def generate(n, guidance="", avoid=(), prefer=(), styles=None, formats=None):
     """Return n reel script dicts. `guidance` carries what the learning step found works best."""
     out, day = [], datetime.date.today().strftime("%Y%m%d")
     import random
@@ -143,6 +161,22 @@ def generate(n, guidance="", avoid=(), prefer=(), styles=None):
         guidance = (guidance + " " if guidance else "") + "Trending with riders now: " + tr.replace("\n", " ") + " Tie the narration to one of these when it fits naturally."
     random.shuffle(pool)
     for i in range(n):
+        if formats and formats[i] == "tips":
+            tp = random.choice([t for t in TIP_TOPICS if t not in avoid] or TIP_TOPICS)
+            tt = trending("tech")
+            g2 = (guidance + " " if guidance else "") + (("Trending now: " + tt.replace("\n", " ") + " Use one of these only if it fits the topic.") if tt else "")
+            d = _call(TIP_PROMPT.format(topic=tp, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + g2) if g2 else ""))
+            assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"
+            ttl = _clean(d.get("title", tp)).upper()[:28]
+            st_ = styles[i] if styles else "lowpoly3d"
+            out.append({
+                "id": f"reel_{day}_{datetime.datetime.now().strftime('%H%M%S')}_{i}", "format": "tips", "style": st_, "animation": st_ + "_tips_v1",
+                "hook_type": d.get("hook_type", ""), "topic": tp, "title": ttl.title(), "caption": _clean(d["caption"]),
+                "hashtags": (d["hashtags"].split() if isinstance(d["hashtags"], str) else list(d["hashtags"])), "patch_color": None,
+                "screen": {"title": "TIP  |  " + ttl, "tips": [_clean(t) for t in d["tips"]]},
+                "voices": {"S": {"name": "am_michael", "speed": 1.1}},
+                "lines": [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]})
+            continue
         hz = best[0] if best and random.random() < 0.6 else pool[i % len(pool)]
         d = _call(PROMPT.format(hazard=hz, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
         assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"

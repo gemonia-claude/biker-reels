@@ -274,7 +274,31 @@ window.initStory = async (story) => {
 
 function lineAt(t) { let cur = -1; ST.lines.forEach((l, i) => { if (l.start - 0.15 <= t) cur = i; }); return cur; }
 
+// ------------------------------------------------------------------ "tips" format: no bike, a big tip card over a calm moving backdrop
+function renderTips(t) {
+  const T = ST.T, L = ST.lines;
+  bikeA.root.visible = riderA.root.visible = bikeB.root.visible = riderB.root.visible = false; window.__patch.visible = false;
+  guide.visible = ring.visible = false; for (const s of dust) s.visible = false; if (bolt) bolt.root.visible = false;
+  const d = lerp(-20, 30, t / T.end), p = pathAt(d), q = pathAt(d + 8);
+  camera.position.set(p.x + 0.8 * Math.sin(t * 0.5), 2.4 + 0.15 * Math.sin(t * 0.7), p.z); camera.lookAt(q.x, 1.4, q.z); camera.updateMatrixWorld();
+  const liS = lineAt(t), scN = liS >= 0 ? L[liS].scene : '';
+  const tipN = { lesson1: 1, lesson2: 2, lesson3: 3, outro: 3 }[scN] || 0;
+  if (tipN !== lastTip) { drawScreen(tipN); lastTip = tipN; }
+  const so = sm((t - 0.5) / 0.6) * (1 - sm((t - (T.end - 1.0)) / 0.6));
+  screenMesh.visible = so > 0.01; screenMesh.material.opacity = so;
+  screenMesh.position.set(0, -0.15 + 0.04 * Math.sin(t * 1.3), -3.7); screenMesh.scale.setScalar(0.8); screenMesh.rotation.set(0, 0.05 * Math.sin(t * 0.9), 0);
+  key.position.set(p.x + 9, 7, p.z + 15); key.target.position.set(p.x, 0, p.z); key.target.updateMatrixWorld();
+  fill.position.set(p.x - 8, 6, p.z - 10); fill.target.position.set(p.x, 0, p.z);
+  renderer.render(scene, camera);
+  const li = lineAt(t); let html = '', op = 0;
+  if (li >= 0) { const l = L[li], a = clamp((t - l.start + 0.15) / 0.3), b = clamp((l.end + 0.35 - t) / 0.35); op = Math.min(a, li === L.length - 1 ? 1 : b);
+    const em = new Set((l.emph || []).map(x => x.toLowerCase())); html = l.text.split(' ').map(w => em.has(w.toLowerCase().replace(/[.,!?']/g, '')) ? `<span class="e">${w}</span>` : w).join(' '); }
+  if (capEl.innerHTML !== html) capEl.innerHTML = html; capEl.className = ''; capEl.style.opacity = op; capEl.style.transform = `translateY(${(1 - op) * 10}px)`;
+  fadeEl.style.opacity = Math.max(1 - clamp(t / 0.5), clamp((t - (T.end - 0.8)) / 0.8)); mascotEl.style.opacity = 0;
+}
+
 window.renderAt = (t) => {
+  if (ST.format === 'tips') return renderTips(t);
   const T = ST.T, L = ST.lines; const focus = V(0, 0, 0); let camPos = V(0, 2, 6), camLook = V(0, 1, 0);
   const showA = t < T.lesson - 0.05, showB = !showA;
   bikeA.root.visible = riderA.root.visible = showA; bikeB.root.visible = riderB.root.visible = showB;

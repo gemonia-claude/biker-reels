@@ -68,7 +68,7 @@ def pace_bucket(w):
 
 
 def groups(st):
-    g = {"hook": defaultdict(list), "topic": defaultdict(list), "pace": defaultdict(list), "voice": defaultdict(list), "music": defaultdict(list), "style": defaultdict(list)}
+    g = {"hook": defaultdict(list), "topic": defaultdict(list), "pace": defaultdict(list), "voice": defaultdict(list), "music": defaultdict(list), "style": defaultdict(list), "format": defaultdict(list)}
     for r in st["reels"].values():
         if r.get("status") != "posted" or not r.get("stats"):
             continue
@@ -79,6 +79,7 @@ def groups(st):
         g["voice"][t.get("voice", "?")].append(sc)
         g["music"][t.get("music", "?")].append(sc)
         g["style"][t.get("style", "?")].append(sc)
+        g["format"][t.get("format", "bike")].append(sc)
     return g
 
 
@@ -106,7 +107,7 @@ def guidance(st, min_reels=3):
         return ""
     bits = []
     for name, d in groups(st).items():
-        if name in ("pace", "voice", "music", "style"):
+        if name in ("pace", "voice", "music", "style", "format"):
             continue
         rows = sorted(((sum(v) / len(v), k, len(v)) for k, v in d.items() if len(v) >= 1), reverse=True)
         if len(rows) > 1 and rows[0][0] > 1.3 * max(rows[-1][0], 1):
@@ -130,3 +131,19 @@ def pick_style(st, styles, explore=0.3):
         return min(low, key=lambda s: counts[s])
     avg = {s: (sum(d[s]) / len(d[s]) if d.get(s) else 0) for s in styles}
     return random.choice(styles) if random.random() < explore else max(styles, key=lambda s: avg[s])
+
+
+def pick_format(st, tips_share=0.3):
+    """About 30% non-bike tip reels at first; shifts toward whichever format performs better."""
+    import random
+    d = groups(st)["format"]
+    n_tips = sum(1 for r in st["reels"].values() if r.get("meta", {}).get("tags", {}).get("format") == "tips")
+    if n_tips < 2:
+        return "tips" if random.random() < 0.5 else "bike"
+    a_t = sum(d["tips"]) / len(d["tips"]) if d.get("tips") else 0
+    a_b = sum(d["bike"]) / len(d["bike"]) if d.get("bike") else 0
+    if a_t > 1.3 * max(a_b, 1):
+        tips_share = 0.6
+    elif a_t < 0.7 * a_b:
+        tips_share = 0.1
+    return "tips" if random.random() < tips_share else "bike"
