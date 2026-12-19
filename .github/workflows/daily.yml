@@ -47,18 +47,12 @@ jobs:
         run: |
           if [ -n "$YT_TOKEN_JSON" ]; then printf '%s' "$YT_TOKEN_JSON" > token.json; fi
 
-      - name: Make and post one reel
+      - name: Settings file
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          SUPABASE_BUCKET: reels
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          YT_PRIVACY: ${{ secrets.YT_PRIVACY }}
-          AUTO_APPROVE: "1"
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: printf '%s\n' "$ENV_FILE" > .env
+
+      - name: Make and post one reel
         run: python run_daily.py --n 1
 
       - name: Save state
