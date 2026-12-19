@@ -59,12 +59,19 @@ def _call(prompt):
     import time
     key = env.get("GEMINI_API_KEY", required=True)
     errs = []
-    ms = _models(key)[:6]
-    for m in [x for _ in range(4) for x in ms]:
+    ms = _models(key)[:4]
+    for m in [x for _ in range(2) for x in ms]:
         try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                              params={"key": key}, timeout=50,
-                              json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
+            r = None
+            for think in (True, False):
+                cfg = {"responseMimeType": "application/json", "temperature": 0.9, "maxOutputTokens": 2000}
+                if think:
+                    cfg["thinkingConfig"] = {"thinkingBudget": 0}
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                                  params={"key": key}, timeout=100,
+                                  json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": cfg})
+                if r.status_code != 400:
+                    break
         except Exception as e:
             errs.append(f"{m}: {type(e).__name__}")
             continue
