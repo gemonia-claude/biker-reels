@@ -8,7 +8,7 @@ import json
 import os
 import time
 
-from reelgen import env, ideas, publish, state, telegram_bot
+from reelgen import env, ideas, publish, state, stats, telegram_bot
 from reelgen.env import ROOT
 from reelgen.story import run as render_reel
 
@@ -62,9 +62,19 @@ if __name__ == "__main__":
     ap.add_argument("--watch", type=int, default=0, help="minutes to keep listening for your taps")
     ap.add_argument("--publish-only", action="store_true")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--report", action="store_true", help="print how the posted reels are doing")
     a = ap.parse_args()
     env.load()
     st = state.load()
+    if a.report:
+        print(stats.report(st))
+        raise SystemExit
+    try:
+        stats.update(st)
+        stats.write_guidance(st)
+        state.save(st)
+    except Exception as e:
+        print('stats skipped:', e)
     apply_decisions(st)
     publish_approved(st, a.dry)
     if a.n and not a.publish_only:
