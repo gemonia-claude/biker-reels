@@ -9,12 +9,12 @@ def _api(method, **kw):
     return requests.post(f"https://api.telegram.org/bot{token}/{method}", timeout=120, **kw)
 
 
-def send_reel(path, reel_id, caption):
+def send_reel(path, reel_id, caption, buttons=True):
     chat = env.get("TELEGRAM_CHAT_ID", required=True)
     kb = {"inline_keyboard": [[{"text": "Approve", "callback_data": f"ok:{reel_id}"}, {"text": "Reject", "callback_data": f"no:{reel_id}"}]]}
     import json
     with open(path, "rb") as f:
-        r = _api("sendVideo", data={"chat_id": chat, "caption": caption[:900], "reply_markup": json.dumps(kb), "supports_streaming": "true"}, files={"video": f})
+        r = _api("sendVideo", data={"chat_id": chat, "caption": caption[:900], **({"reply_markup": json.dumps(kb)} if buttons else {}), "supports_streaming": "true"}, files={"video": f})
     r.raise_for_status()
 
 

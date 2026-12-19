@@ -22,10 +22,11 @@ def make(n, st):
         json.dump(sc, open(sp, "w"), indent=2)
         final = render_reel(sp)
         meta = json.load(open(os.path.join(ROOT, "out", sc["id"] + ".meta.json")))
-        st["reels"][sc["id"]] = {"status": "pending", "file": final, "meta": meta}
+        auto = env.get("AUTO_APPROVE", "1") == "1"
+        st["reels"][sc["id"]] = {"status": "approved" if auto else "pending", "file": final, "meta": meta}
         state.save(st)
-        telegram_bot.send_reel(final, sc["id"], f'{meta["title"]}\n{meta["caption"]}\n\nstyle: {meta["tags"]["style"]} | hook: {meta["tags"]["hook_type"]}')
-        print("sent for approval:", sc["id"])
+        telegram_bot.send_reel(final, sc["id"], f'{meta["title"]}\n{meta["caption"]}\n\nstyle: {meta["tags"]["style"]} | hook: {meta["tags"]["hook_type"]}', buttons=not auto)
+        print("auto-approved:" if auto else "sent for approval:", sc["id"])
 
 
 def apply_decisions(st, wait=0):
@@ -68,6 +69,7 @@ if __name__ == "__main__":
     publish_approved(st, a.dry)
     if a.n and not a.publish_only:
         make(a.n, st)
+        publish_approved(st, a.dry)
     end = time.time() + a.watch * 60
     while time.time() < end:
         apply_decisions(st, wait=25)
