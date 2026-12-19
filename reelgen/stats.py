@@ -54,13 +54,58 @@ def update(st):
         s["at"] = time.strftime("%Y-%m-%d %H:%M")
 
 
-def score(r):
-    """One number per reel: saves and shares count most, then likes, then plain views."""
-    n = 0
-    for plat in (r.get("stats") or {}).values():
-        if isinstance(plat, dict):
-            n += plat.get("views", 0) + 2 * plat.get("likes", 0) + 3 * plat.get("comments", 0) + 5 * plat.get("saves", 0) + 5 * plat.get("shares", 0)
-    return n
+import math
+import random
+from datetime import datetime, timezone
+
+GLOBAL_K = 2  # how strongly small samples are pulled toward the overall average
+
+
+def _age_hours(r):
+    try:
+        t = datetime.strptime(r["posted_at"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        return (datetime.now(timezone.utc) - t).total_seconds() / 3600
+    except Exception:
+        return 0
+
+
+def _quality(m):
+    """Saves and shares matter most, then comments, then likes, measured per view so a big reel is not automatically better."""
+    v = max(m.get("views", 0), 50)
+    return (2 * m.get("likes", 0) + 3 * m.get("comments", 0) + 5 * m.get("saves", 0) + 5 * m.get("shares", 0)) / v * 100
+
+
+def _median(xs):
+    xs = sorted(xs)
+    return xs[len(xs) // 2] if xs else 0
+
+
+def scores(st, min_hours=24):
+    """One fair score per reel. Only reels older than min_hours count, so new reels are not judged before people saw them.
+    Each platform is scored against that platform's own typical reel (median), so Instagram and YouTube mix fairly.
+    score = 60% reach (views vs typical) + 40% quality (saves, shares, comments, likes per view vs typical)."""
+    rs = {k: r for k, r in st["reels"].items() if r.get("status") == "posted" and r.get("stats") and _age_hours(r) >= min_hours}
+    W = {"instagram": 0.6, "youtube": 0.4}
+    med = {}
+    for plat in W:
+        ms = [r["stats"][plat] for r in rs.values() if isinstance(r["stats"].get(plat), dict)]
+        med[plat] = (max(_median([m.get("views", 0) for m in ms]), 1), max(_median([_quality(m) for m in ms]), 0.01)) if ms else (1, 0.01)
+    out = {}
+    for k, r in rs.items():
+        parts = []
+        for plat, w in W.items():
+            m = r["stats"].get(plat)
+            if isinstance(m, dict):
+                vr = min(m.get("views", 0) / med[plat][0], 5)
+                qr = min(_quality(m) / med[plat][1], 5)
+                parts.append((w, 0.6 * vr + 0.4 * qr))
+        if parts:
+            out[k] = sum(w * x for w, x in parts) / sum(w for w, _ in parts)
+    return out
+
+
+def score(r):  # kept for compatibility
+    return 0
 
 
 def pace_bucket(w):
@@ -68,49 +113,62 @@ def pace_bucket(w):
 
 
 def groups(st):
-    g = {"hook": defaultdict(list), "topic": defaultdict(list), "pace": defaultdict(list), "voice": defaultdict(list), "music": defaultdict(list), "style": defaultdict(list), "format": defaultdict(list)}
-    for r in st["reels"].values():
-        if r.get("status") != "posted" or not r.get("stats"):
+    sc = scores(st)
+    g = {n: defaultdict(list) for n in ("hook", "topic", "pace", "voice", "music", "style", "format")}
+    for rid, r in st["reels"].items():
+        if rid not in sc:
             continue
-        t, sc = r["meta"]["tags"], score(r)
-        g["hook"][t.get("hook_type", "?")].append(sc)
-        g["topic"][t.get("topic", "?")].append(sc)
-        g["pace"][pace_bucket(t.get("pace_wpm", 0))].append(sc)
-        g["voice"][t.get("voice", "?")].append(sc)
-        g["music"][t.get("music", "?")].append(sc)
-        g["style"][t.get("style", "?")].append(sc)
-        g["format"][t.get("format", "bike")].append(sc)
+        t, x = r["meta"]["tags"], sc[rid]
+        g["hook"][t.get("hook_type", "?")].append(x)
+        g["topic"][t.get("topic", "?")].append(x)
+        g["pace"][pace_bucket(t.get("pace_wpm", 0))].append(x)
+        g["voice"][t.get("voice", "?")].append(x)
+        g["music"][t.get("music", "?")].append(x)
+        g["style"][t.get("style", "?")].append(x)
+        g["format"][t.get("format", "bike")].append(x)
     return g
 
 
+def _gmean(st):
+    v = list(scores(st).values())
+    return sum(v) / len(v) if v else 1.0
+
+
+def shrunk(vals, gm, k=GLOBAL_K):
+    """Average that does not trust 1 or 2 lucky reels: pulled toward the overall average until there is more data."""
+    return (sum(vals) + k * gm) / (len(vals) + k)
+
+
 def report(st):
-    reels = [r for r in st["reels"].values() if r.get("status") == "posted"]
-    lines = [f"{len(reels)} reels posted."]
-    for rid, r in st["reels"].items():
-        if r.get("status") != "posted":
-            continue
+    sc = scores(st)
+    posted = [(rid, r) for rid, r in st["reels"].items() if r.get("status") == "posted"]
+    lines = [f"{len(posted)} reels posted, {len(sc)} old enough (24h+) to be judged."]
+    for rid, r in posted:
         s = r.get("stats", {})
         ig, yt = s.get("instagram", {}), s.get("youtube", {})
-        lines.append(f'{r["meta"]["title"]} ({r["meta"]["tags"].get("hook_type")}, {r["meta"]["tags"].get("pace_wpm")} wpm) | '
+        t = r["meta"]["tags"]
+        lines.append(f'{r["meta"]["title"]} [{t.get("format", "bike")}, {t.get("style")}, {t.get("hook_type")}, {t.get("pace_wpm")} wpm] | '
                      f'IG views {ig.get("views", "-")} likes {ig.get("likes", "-")} saves {ig.get("saves", "-")} shares {ig.get("shares", "-")} | '
-                     f'YT views {yt.get("views", "-")} likes {yt.get("likes", "-")} | score {score(r)}')
+                     f'YT views {yt.get("views", "-")} likes {yt.get("likes", "-")} | score {sc[rid]:.2f}' if rid in sc else
+                     f'{r["meta"]["title"]} | too new to judge')
+    gm = _gmean(st)
     for name, d in groups(st).items():
-        rows = sorted(((sum(v) / len(v), k, len(v)) for k, v in d.items()), reverse=True)
-        lines.append(f"By {name}: " + "; ".join(f"{k} avg {a:.0f} ({n} reels)" for a, k, n in rows))
+        rows = sorted(((shrunk(v, gm), k, len(v)) for k, v in d.items()), reverse=True)
+        if rows:
+            lines.append(f"By {name}: " + "; ".join(f"{k} {a:.2f} ({n} reels)" for a, k, n in rows))
     return "\n".join(lines)
 
 
 def guidance(st, min_reels=3):
     """Plain sentence handed to the script writer. Empty until there is enough data to say anything."""
-    posted = [r for r in st["reels"].values() if r.get("status") == "posted" and r.get("stats")]
-    if len(posted) < min_reels:
+    if len(scores(st)) < min_reels:
         return ""
-    bits = []
+    gm, bits = _gmean(st), []
     for name, d in groups(st).items():
         if name in ("pace", "voice", "music", "style", "format"):
             continue
-        rows = sorted(((sum(v) / len(v), k, len(v)) for k, v in d.items() if len(v) >= 1), reverse=True)
-        if len(rows) > 1 and rows[0][0] > 1.3 * max(rows[-1][0], 1):
+        rows = sorted(((shrunk(v, gm), k) for k, v in d.items() if len(v) >= 2), reverse=True)
+        if len(rows) > 1 and rows[0][0] > 1.2 * max(rows[-1][0], 0.05):
             bits.append(f"the {name} '{rows[0][1]}' did best, so use it more")
     return "; ".join(bits)
 
@@ -121,29 +179,29 @@ def write_guidance(st):
     open(p, "w", encoding="utf-8").write(guidance(st))
 
 
-def pick_style(st, styles, explore=0.3):
-    """Try every look at least twice, then mostly repeat the best one but keep exploring."""
-    import random
-    d = groups(st)["style"]
-    counts = {s: sum(1 for r in st["reels"].values() if r.get("meta", {}).get("tags", {}).get("style") == s) for s in styles}
-    low = [s for s in styles if counts[s] < 2]
+def _count(st, tag, val, default=None):
+    return sum(1 for r in st["reels"].values() if r.get("meta", {}).get("tags", {}).get(tag, default) == val)
+
+
+def pick_style(st, styles, explore=0.15):
+    """Try every look twice. After that: best average (with small samples pulled to the mean) plus a bonus for the less tried looks."""
+    d, gm = groups(st)["style"], _gmean(st)
+    low = [s for s in styles if _count(st, "style", s) < 2]
     if low:
-        return min(low, key=lambda s: counts[s])
-    avg = {s: (sum(d[s]) / len(d[s]) if d.get(s) else 0) for s in styles}
-    return random.choice(styles) if random.random() < explore else max(styles, key=lambda s: avg[s])
+        return min(low, key=lambda s: _count(st, "style", s))
+    if random.random() < explore:
+        return random.choice(styles)
+    return max(styles, key=lambda s: shrunk(d.get(s, []), gm) + 0.5 / math.sqrt(len(d.get(s, [])) + 1))
 
 
 def pick_format(st, tips_share=0.3):
     """About 30% non-bike tip reels at first; shifts toward whichever format performs better."""
-    import random
-    d = groups(st)["format"]
-    n_tips = sum(1 for r in st["reels"].values() if r.get("meta", {}).get("tags", {}).get("format") == "tips")
-    if n_tips < 2:
+    d, gm = groups(st)["format"], _gmean(st)
+    if _count(st, "format", "tips", "bike") < 2:
         return "tips" if random.random() < 0.5 else "bike"
-    a_t = sum(d["tips"]) / len(d["tips"]) if d.get("tips") else 0
-    a_b = sum(d["bike"]) / len(d["bike"]) if d.get("bike") else 0
-    if a_t > 1.3 * max(a_b, 1):
+    a_t, a_b = shrunk(d.get("tips", []), gm), shrunk(d.get("bike", []), gm)
+    if a_t > 1.25 * a_b:
         tips_share = 0.6
-    elif a_t < 0.7 * a_b:
+    elif a_t < 0.8 * a_b:
         tips_share = 0.1
     return "tips" if random.random() < tips_share else "bike"
