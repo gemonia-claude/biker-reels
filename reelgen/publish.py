@@ -55,7 +55,7 @@ def post_youtube(path, title, description):
     from googleapiclient.http import MediaFileUpload
     yt = _yt_service()
     body = {"snippet": {"title": (title + " #Shorts")[:100], "description": description[:4900], "categoryId": "2"},
-            "status": {"privacyStatus": env.get("YT_PRIVACY", "private"), "selfDeclaredMadeForKids": False}}
+            "status": {"privacyStatus": (env.get("YT_PRIVACY") or "private"), "selfDeclaredMadeForKids": False}}
     req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(path, mimetype="video/mp4", resumable=True))
     resp = None
     while resp is None:
