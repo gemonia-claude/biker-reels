@@ -167,6 +167,28 @@ def trending(kind="bike"):
     return ""
 
 
+EDIT_PROMPT = """You are a ruthless editor for viral short video scripts. Below is a JSON script for an animated biker story reel.
+Fix it. Rewrite or sharpen any line that is boring, generic, confusing, forced, or does not make literal sense. The hook (first line) must
+make a stranger stop scrolling. The cheeky bait and switch double meaning must land clearly in 2 consecutive lines and stay PG-13 and fully innocent in its
+second meaning. Every line max 6 words. Tips must be specific and non obvious, max 34 characters, riding advice must be correct.
+Keep EXACTLY the same JSON keys, the same number of lines (9) and tips (3), and the same scene order. No em dashes.
+Return ONLY the improved JSON.
+
+{script}"""
+
+
+def _polish(d):
+    try:
+        e = _call(EDIT_PROMPT.format(script=json.dumps(d, ensure_ascii=False)))
+        if len(e.get("lines", [])) == 9 and len(e.get("tips", [])) == 3 and all("text" in l for l in e["lines"]):
+            for k in ("hook_type", "caption", "hashtags"):
+                e.setdefault(k, d.get(k))
+            return e
+    except Exception as ex:
+        print("edit pass skipped:", ex)
+    return d
+
+
 def generate(n, guidance="", avoid=(), prefer=(), styles=None, formats=None):
     """Return n reel script dicts. `guidance` carries what the learning step found works best."""
     out, day = [], datetime.date.today().strftime("%Y%m%d")
@@ -197,6 +219,7 @@ def generate(n, guidance="", avoid=(), prefer=(), styles=None, formats=None):
         hz = best[0] if best and random.random() < 0.6 else pool[i % len(pool)]
         d = _call(PROMPT.format(name=random.choice(NAMES), place=random.choice(PLACES), angle=random.choice(ANGLES), hazard=hz, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
         assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"
+        d = _polish(d)
         color, title = HAZARDS[hz]
         lines = [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]
         lines[2]["gap"] = 1.5
