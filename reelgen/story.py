@@ -55,12 +55,12 @@ def synth(script, cache_dir):
 
 
 def timeline(script, wavs):
-    t, lines = 0.45, []
+    t, lines = 0.25, []
     for l, w in zip(script["lines"], wavs):
         d = len(w) / SR
         lines.append({**l, "start": round(t, 3), "end": round(t + d, 3)})
-        t += d + l.get("gap", 0.3)
-    total = t - script["lines"][-1].get("gap", 0.3) + 1.0
+        t += d + l.get("gap", 0.15)
+    total = t - script["lines"][-1].get("gap", 0.15) + 1.0
     return lines, round(total, 2)
 
 

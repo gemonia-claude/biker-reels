@@ -40,20 +40,33 @@ outro = short follow call. Rules: the tip must be real and correct. Calm, friend
 SCENES = ["ride", "slip_in", "slip", "after", "intro", "lesson1", "lesson2", "lesson3", "outro"]
 MODELS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.7-flash", "gemini-3.8-flash"]
 
-PROMPT = """You write short Instagram Reels and YouTube Shorts scripts for a calm animated biker channel.
-Format: a narrator tells a short story. A rider named Arjun has a small incident on a bend because of a slippery
-patch ({hazard}). Then the narrator explains what he should have done.
+NAMES = ["Arjun", "Rahul", "Karthik", "Imran", "Vikram", "Siddharth", "Meera", "Priya", "Aditya", "Zoya"]
+PLACES = ["a ghat road near Lonavala", "the ECR road in Chennai", "a hill road in Coorg", "a village road in Punjab", "an Ooty bend after rain",
+          "a highway exit near Bengaluru", "a lane in old Hyderabad", "a coastal road in Goa", "a forest road in Wayanad"]
+ANGLES = ["he was showing off to his friend riding behind", "it was the first day with his brand new bike", "he was late for his sister's wedding",
+          "he copied a trick from a video the night before", "he was racing a tempo truck for no reason", "it was a week after he got his licence",
+          "he carried a huge bag of biryani on the tank", "the road looked perfectly dry", "his friend dared him to take the bend faster",
+          "he had just washed the bike and felt like a hero"]
+PROMPT = """You write viral Instagram Reels and YouTube Shorts scripts for an animated biker story channel. Goal: people must keep watching to the end.
+Story: {name} is riding at {place}. Setup: {angle}. On a bend he loses grip on a slippery patch ({hazard}), the bike goes down,
+he is fine. Then the narrator reveals the real trick riders can use to avoid it.
 Return ONLY JSON with these keys:
- "hook_type": one of "outcome_first", "question", "warning"
- "caption": post caption, max 200 characters, plain words
+ "hook_type": one of "outcome_first", "question", "myth", "warning", "countdown"
+ "caption": post caption, max 200 characters, plain words, ends with a question to make people comment
  "hashtags": 5 hashtags
- "tips": exactly 3 short tips for an on-screen card, each max 34 characters
+ "tips": exactly 3 short tips for an on-screen card, each max 34 characters. They must be specific and non obvious
+         (a technique, a number, or a reason why), never generic advice like "slow down" or "be careful".
  "lines": exactly 9 objects, in this exact order of "scene": {scenes}
-   each has "text" (max 8 words, spoken aloud, simple words) and "emph" (1 or 2 words from the text to highlight).
-Rules: line 1 (scene ride) is the hook and must grab attention in the first second, naming the outcome.
-Line 3 (slip) is 2 to 4 words. Lines 6, 7, 8 (lesson1, lesson2, lesson3) match the 3 tips in order.
-Line 9 (outro) is a short follow call. Tone: calm, friendly, never scary or graphic. Nobody is badly hurt.
-Do not use em dashes. Do not give medical or legal advice. Riding advice must be standard safe-riding practice.
+   each has "text" (MAX 6 words, spoken aloud, simple words, punchy) and "emph" (1 or 2 words from the text to highlight).
+Rules:
+- Line 1 (ride) is the hook. It must create a question in the viewer's mind in the first second. Examples of the feel:
+  "My brake almost killed me." / "Never brake on this. Ever." / "Everyone gets this bend wrong."
+- Use ONE clean double meaning or wordplay: a phrase planted early that sounds like it means one thing, and the final lines
+  flip it to a second meaning (for example "He went down smoothly" or "he took the lead"). Never sexual, never rude, never about religion or politics.
+- Line 3 (slip) is 2 to 4 words and hits like a punchline. Line 4 (after) is a funny or relatable reaction.
+- Lines 6, 7, 8 (lesson1, lesson2, lesson3) match the 3 tips in order. Line 9 (outro) is a short follow call that teases the next story.
+- Fast, tight, no filler words. The tone is lively and a little funny, never scary or graphic. Nobody is badly hurt.
+- Do not use em dashes. Do not give medical or legal advice. Riding advice must be correct, standard safe-riding practice.
 {guidance}"""
 
 
@@ -178,15 +191,15 @@ def generate(n, guidance="", avoid=(), prefer=(), styles=None, formats=None):
                 "lines": [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]})
             continue
         hz = best[0] if best and random.random() < 0.6 else pool[i % len(pool)]
-        d = _call(PROMPT.format(hazard=hz, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
+        d = _call(PROMPT.format(name=random.choice(NAMES), place=random.choice(PLACES), angle=random.choice(ANGLES), hazard=hz, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
         assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"
         color, title = HAZARDS[hz]
         lines = [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]
-        lines[2]["gap"] = 1.9
-        lines[4]["gap"] = 0.7
+        lines[2]["gap"] = 1.5
+        lines[4]["gap"] = 0.4
         out.append({
             "id": f"reel_{day}_{datetime.datetime.now().strftime('%H%M%S')}_{i}", "style": (styles[i] if styles else "lowpoly3d"), "animation": (styles[i] if styles else "lowpoly3d") + "_narrator_v1",
             "hook_type": d.get("hook_type", ""), "topic": hz, "title": title.title(), "caption": _clean(d["caption"]),
             "hashtags": (d["hashtags"].split() if isinstance(d["hashtags"], str) else list(d["hashtags"])), "patch_color": color, "screen": {"title": "KEY TIP  |  " + title, "tips": [_clean(t) for t in d["tips"]]},
-            "voices": {"S": {"name": "am_michael", "speed": 1.1}}, "lines": lines})
+            "voices": {"S": {"name": "am_michael", "speed": 1.25}}, "lines": lines})
     return out

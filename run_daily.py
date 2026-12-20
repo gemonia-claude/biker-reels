@@ -18,7 +18,7 @@ def make(n, st):
     recent = [r["meta"]["topic"] for r in list(st["reels"].values())[-3:]]
     gm = stats._gmean(st)
     prefer = [t for _, t in sorted(((stats.shrunk(v, gm), k) for k, v in stats.groups(st)["topic"].items()), reverse=True)][:2]
-    for sc in ideas.generate(n, guidance, avoid=recent, prefer=prefer, styles=[stats.pick_style(st, ideas.STYLES) for _ in range(n)], formats=[stats.pick_format(st) for _ in range(n)]):
+    for sc in ideas.generate(n, guidance, avoid=recent, prefer=prefer, styles=[stats.pick_style(st, ideas.STYLES) for _ in range(n)], formats=["bike"] * n):
         os.makedirs(os.path.join(ROOT, "data", "scripts"), exist_ok=True)
         sp = os.path.join(ROOT, "data", "scripts", sc["id"] + ".json")
         json.dump(sc, open(sp, "w"), indent=2)

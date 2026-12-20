@@ -6,7 +6,11 @@ on:
     - cron: "30 7 * * *"    # 1:00 PM India
     - cron: "30 12 * * *"   # 6:00 PM India
     - cron: "30 15 * * *"   # 9:00 PM India
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Test only: make the reel and send it to Telegram, do not post"
+        default: "no"
 
 permissions:
   contents: write
@@ -58,7 +62,8 @@ jobs:
         run: printf '%s\n' "$ENV_FILE" > .env
 
       - name: Make and post one reel
-        run: python run_daily.py --n 1
+        run: |
+          if [ "${{ github.event.inputs.dry }}" = "yes" ]; then python run_daily.py --n 1 --dry; git checkout -- data/state.json 2>/dev/null || true; else python run_daily.py --n 1; fi
 
       - name: Save state
         if: always()
