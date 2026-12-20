@@ -43,11 +43,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 899,
+          "views": 903,
           "likes": 13,
           "comments": 0
         },
-        "at": "2026-12-20 04:08"
+        "at": "2026-12-20 08:08"
       }
     },
     "reel_20261220_040933_0": {
@@ -87,7 +87,58 @@
         "instagram": "18381497224244639",
         "youtube": "ejj3qDib4JE"
       },
-      "posted_at": "2026-12-20 04:13:21"
+      "posted_at": "2026-12-20 04:13:21",
+      "stats": {
+        "instagram": {
+          "likes": 1,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 780,
+          "likes": 17,
+          "comments": 0
+        },
+        "at": "2026-12-20 08:08"
+      }
+    },
+    "reel_20261220_081216_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261220_081216_0.neon_wire.mp4",
+      "meta": {
+        "id": "reel_20261220_081216_0",
+        "style": "neon_wire",
+        "topic": "study with ai",
+        "title": "Study With Ai",
+        "caption": "Turn any AI into your personal tutor using the Feynman technique. Ask it to quiz you instead of giving answers.",
+        "hashtags": [
+          "#studytips",
+          "#ai",
+          "#students",
+          "#learning",
+          "#productivity"
+        ],
+        "duration": 19.61,
+        "tags": {
+          "style": "neon_wire",
+          "animation": "neon_wire_tips_v1",
+          "pace_wpm": 175,
+          "voice": "am_michael",
+          "voice_speed": 1.1,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "Remember your notes faster using AI.",
+          "topic": "study with ai",
+          "format": "tips",
+          "duration_s": 19.61
+        },
+        "file": "reel_20261220_081216_0.neon_wire.mp4",
+        "created": "2026-12-20 08:13:20"
+      },
+      "posted": {
+        "instagram": "18106108343398319",
+        "youtube": "ZpngHSVQBGY"
+      },
+      "posted_at": "2026-12-20 08:14:05"
     }
   },
   "tg_offset": 0
