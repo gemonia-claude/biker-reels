@@ -39,15 +39,15 @@
       "posted_at": "2026-12-19 17:38:03",
       "stats": {
         "instagram": {
-          "likes": 3,
+          "likes": 4,
           "comments": 0
         },
         "youtube": {
-          "views": 903,
+          "views": 910,
           "likes": 13,
           "comments": 0
         },
-        "at": "2026-12-20 08:08"
+        "at": "2026-12-20 13:21"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 17,
           "comments": 0
         },
-        "at": "2026-12-20 08:08"
+        "at": "2026-12-20 13:21"
       }
     },
     "reel_20261220_081216_0": {
@@ -138,7 +138,59 @@
         "instagram": "18106108343398319",
         "youtube": "ZpngHSVQBGY"
       },
-      "posted_at": "2026-12-20 08:14:05"
+      "posted_at": "2026-12-20 08:14:05",
+      "stats": {
+        "instagram": {
+          "likes": 3,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 69,
+          "likes": 1,
+          "comments": 1
+        },
+        "at": "2026-12-20 13:21"
+      }
+    },
+    "reel_20261220_132845_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261220_132845_0.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261220_132845_0",
+        "style": "lowpoly3d",
+        "topic": "pothole",
+        "title": "Pothole After Rain",
+        "caption": "Priya raced an auto and hit a puddle bomb in Hyderabad. Have you ever survived a blind pothole?",
+        "hashtags": [
+          "#bikelife",
+          "#hyderabad",
+          "#motovlog",
+          "#roadsafety",
+          "#riderstips"
+        ],
+        "duration": 18.76,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 188,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "warning",
+          "hook": "Never enter wet holes too fast.",
+          "topic": "pothole",
+          "format": "bike",
+          "incident": "pothole",
+          "duration_s": 18.76
+        },
+        "file": "reel_20261220_132845_0.lowpoly3d.mp4",
+        "created": "2026-12-20 13:30:28"
+      },
+      "posted": {
+        "instagram": "18124432892098302",
+        "youtube": "l_EnpMEwf2I"
+      },
+      "posted_at": "2026-12-20 13:31:18"
     }
   },
   "tg_offset": 0
