@@ -20,7 +20,10 @@ def ig_stats(media_id):
     for metric in ("views", "reach", "saved", "shares"):  # one by one, so one unsupported metric never blocks the rest
         r = requests.get(f"{host}/{media_id}/insights", params={"metric": metric, "access_token": tok}, timeout=60)
         if r.ok and r.json().get("data"):
-            out[{"saved": "saves"}.get(metric, metric)] = r.json()["data"][0]["values"][0]["value"]
+            d0 = r.json()["data"][0]
+            out[{"saved": "saves"}.get(metric, metric)] = d0["values"][0]["value"] if d0.get("values") else d0.get("total_value", {}).get("value", 0)
+        else:
+            print("instagram insight", metric, "unavailable:", r.status_code, r.text[:160])
     return out
 
 
