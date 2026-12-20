@@ -61,8 +61,12 @@ Return ONLY JSON with these keys:
 Rules:
 - Line 1 (ride) is the hook. It must create a question in the viewer's mind in the first second. Examples of the feel:
   "My brake almost killed me." / "Never brake on this. Ever." / "Everyone gets this bend wrong."
-- Use ONE clean double meaning or wordplay: a phrase planted early that sounds like it means one thing, and the final lines
-  flip it to a second meaning (for example "He went down smoothly" or "he took the lead"). Never sexual, never rude, never about religion or politics.
+- Use ONE bait and switch double meaning, the cheeky kind Indian reels are loved for. A line (usually line 1 or 2) must SOUND naughty or
+  suggestive for a second, so people stop scrolling and think "wait, what?", and the very next line reveals it was about riding, the bike
+  or the road. Examples of the feel (write fresh ones, do not copy): "She was only 2 years old... my first bike, I mean."
+  / "He went down so fast, the road was shocked." / "Never grip it that hard. The front brake, I said." / "Don't go all the way in on a wet bend."
+  / "That road got me wet. Rain, obviously."
+  Hard limits: PG-13. No sexual words, no body parts, nothing explicit, no insults, no religion or politics. The second meaning must be fully innocent.
 - Line 3 (slip) is 2 to 4 words and hits like a punchline. Line 4 (after) is a funny or relatable reaction.
 - Lines 6, 7, 8 (lesson1, lesson2, lesson3) match the 3 tips in order. Line 9 (outro) is a short follow call that teases the next story.
 - Fast, tight, no filler words. The tone is lively and a little funny, never scary or graphic. Nobody is badly hurt.
