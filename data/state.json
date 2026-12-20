@@ -36,7 +36,58 @@
         "instagram": "18084367463739976",
         "youtube": "Di_BOJcqhng"
       },
-      "posted_at": "2026-12-19 17:38:03"
+      "posted_at": "2026-12-19 17:38:03",
+      "stats": {
+        "instagram": {
+          "likes": 3,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 899,
+          "likes": 13,
+          "comments": 0
+        },
+        "at": "2026-12-20 04:08"
+      }
+    },
+    "reel_20261220_040933_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261220_040933_0.bright_day.mp4",
+      "meta": {
+        "id": "reel_20261220_040933_0",
+        "style": "bright_day",
+        "topic": "wet painted lines",
+        "title": "Wet Paint On A Bend",
+        "caption": "Arjun slid on wet paint, but simple habits keep you upright. Ride smooth and stay safe out there.",
+        "hashtags": [
+          "#MotorcycleSafety",
+          "#RiderTips",
+          "#MotoLife",
+          "#RideSafe",
+          "#SafeRiding"
+        ],
+        "duration": 27.28,
+        "tags": {
+          "style": "bright_day",
+          "animation": "bright_day_narrator_v1",
+          "pace_wpm": 188,
+          "voice": "am_michael",
+          "voice_speed": 1.1,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "Arjun almost crashed on this quiet bend today.",
+          "topic": "wet painted lines",
+          "format": "bike",
+          "duration_s": 27.28
+        },
+        "file": "reel_20261220_040933_0.bright_day.mp4",
+        "created": "2026-12-20 04:12:33"
+      },
+      "posted": {
+        "instagram": "18381497224244639",
+        "youtube": "ejj3qDib4JE"
+      },
+      "posted_at": "2026-12-20 04:13:21"
     }
   },
   "tg_offset": 0
