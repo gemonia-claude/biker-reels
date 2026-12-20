@@ -60,9 +60,20 @@ TECHNIQUES = """Standard, correct riding techniques (base the 3 tips on these, i
 - Squeeze brakes progressively, never grab the lever.
 - Check tyre pressure and tread every week, tyres are the only contact with the road.
 - Keep your knees gripping the tank and your weight steady so the bike stays settled."""
+INCIDENT_TEXT = {
+ "slip": "On a bend he loses grip on a slippery patch ({hazard}), the bike goes down, he is fine.",
+ "dog": "A stray dog suddenly runs across the road. He brakes firmly in a straight line and stops in time. Nobody falls, nobody is hurt.",
+ "pothole": "After rain he hits a hidden water filled pothole. The bike jolts hard and he stays on, shaken but fine.",
+}
+INCIDENT_TECH = {
+ "dog": "Dog technique ideas: brake straight, never swerve; slow down near villages and at dusk; keep two fingers on the brake lever; a light horn tap early; dogs chase, so ease off and do not accelerate hard.",
+ "pothole": "Pothole technique ideas: relax arms and let the bars move; stand slightly on the pegs; never brake into it, release the brake before; dark shiny patches after rain hide holes; follow the tyre line of the car ahead.",
+}
+PALETTES = [("#ff7a3d","#2b3d52","#f3e9d2"),("#e63946","#22303c","#ffffff"),("#3ddc97","#3b2f4a","#ffe66d"),
+            ("#4dabf7","#4a2f2f","#f3e9d2"),("#ffd23f","#1f2a36","#ff6b6b"),("#b388ff","#2e4036","#e8f1ff")]
 PROMPT = """You write viral Instagram Reels and YouTube Shorts scripts for an animated biker story channel. Goal: people must keep watching to the end.
-Story: {name} is riding at {place}. Setup: {angle}. On a bend he loses grip on a slippery patch ({hazard}), the bike goes down,
-he is fine. Then the narrator reveals the real trick riders can use to avoid it.
+Story: {name} is riding at {place}. Setup: {angle}. {incident_text}
+Then the narrator reveals the real trick riders can use to avoid it. Line 5 (the "slip" scene) names the moment in 1 to 3 words.
 Return ONLY JSON with these keys:
  "hook_type": one of "outcome_first", "question", "myth", "warning", "countdown"
  "caption": post caption, max 200 characters, plain words, ends with a question to make people comment
@@ -241,20 +252,29 @@ def generate(n, guidance="", avoid=(), prefer=(), styles=None, formats=None):
                 "lines": [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]})
             continue
         hz = best[0] if best and random.random() < 0.6 else pool[i % len(pool)]
+        inc = random.choices(["slip", "dog", "pothole"], [0.4, 0.3, 0.3])[0]
+        if inc in avoid:
+            inc = random.choice([x for x in ["slip", "dog", "pothole"] if x not in avoid] or ["slip"])
+        itext = INCIDENT_TEXT[inc].format(hazard=hz)
+        tech = TECHNIQUES + ("\n" + INCIDENT_TECH[inc] if inc in INCIDENT_TECH else "")
         for _try in range(3):
-            d = _call(PROMPT.format(name=random.choice(NAMES), place=random.choice(PLACES), angle=random.choice(ANGLES), hazard=hz, techniques=TECHNIQUES, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
+            d = _call(PROMPT.format(name=random.choice(NAMES), place=random.choice(PLACES), angle=random.choice(ANGLES), hazard=hz, incident_text=itext, techniques=tech, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
             if len(d.get("lines", [])) == 9 and len(d.get("tips", [])) == 3:
                 d = _polish(d)
                 if _good(d):
                     break
         assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"
         color, title = HAZARDS[hz]
+        if inc == "dog":
+            color, title = "#0b1016", "Dog on the road"
+        elif inc == "pothole":
+            color, title = "#0b1016", "Pothole after rain"
         lines = [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]
         lines[2]["gap"] = 1.5
         lines[4]["gap"] = 0.4
         out.append({
             "id": f"reel_{day}_{datetime.datetime.now().strftime('%H%M%S')}_{i}", "style": (styles[i] if styles else "lowpoly3d"), "animation": (styles[i] if styles else "lowpoly3d") + "_narrator_v1",
-            "hook_type": d.get("hook_type", ""), "topic": hz, "title": title.title(), "caption": _clean(d["caption"]),
+            "hook_type": d.get("hook_type", ""), "incident": inc, "palette": dict(zip(("bike", "jacket", "helmet"), random.choice(PALETTES))), "topic": (hz if inc == "slip" else inc), "title": title.title(), "caption": _clean(d["caption"]),
             "hashtags": (d["hashtags"].split() if isinstance(d["hashtags"], str) else list(d["hashtags"])), "patch_color": color, "screen": {"title": "KEY TIP  |  " + title, "tips": [_clean(t) for t in d["tips"]]},
             "voices": {"S": {"name": "am_michael", "speed": 1.25}}, "lines": lines})
     return out

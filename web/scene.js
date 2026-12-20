@@ -202,7 +202,23 @@ function makeScreen() {
   screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.348), new THREE.MeshBasicMaterial({ map: screenTex, transparent: true, depthTest: false, toneMapped: false, fog: false }));
   screenMesh.renderOrder = 20; screenMesh.visible = false; camera.add(screenMesh); scene.add(camera); drawScreen(0);
 }
-const bikeA = makeBike(), bikeB = makeBike(); let riderA, riderB;
+const bikeA = makeBike(), bikeB = makeBike(); let riderA, riderB, dog;
+function makeDog() {
+  const root = new THREE.Group(), c = 0xc9a26b, d2 = 0x8a6a40;
+  const body = box(0.95, 0.38, 0.4, c); body.position.set(0, 0.62, 0);
+  const head = box(0.36, 0.3, 0.32, c); head.position.set(0.62, 0.8, 0);
+  const snout = box(0.2, 0.14, 0.18, d2); snout.position.set(0.86, 0.74, 0);
+  const ear1 = box(0.1, 0.18, 0.08, d2); ear1.position.set(0.58, 1.02, 0.12); const ear2 = ear1.clone(); ear2.position.z = -0.12;
+  const tail = box(0.4, 0.08, 0.08, d2); tail.position.set(-0.62, 0.84, 0); tail.rotation.z = 0.7;
+  root.add(body, head, snout, ear1, ear2, tail);
+  const legs = [];
+  for (const [x, z] of [[0.35, 0.14], [0.35, -0.14], [-0.35, 0.14], [-0.35, -0.14]]) { const g = new THREE.Group(); g.position.set(x, 0.45, z); const l = box(0.11, 0.45, 0.11, d2); l.position.y = -0.22; g.add(l); root.add(g); legs.push(g); }
+  root.scale.setScalar(1.7); root.visible = false; return { root, legs, body, head };
+}
+function applyPalette(pal) {  // recolor bike, jacket and helmet so reels do not look like clones
+  if (!pal) return; const map = { 0xff7a3d: pal.bike, 0x2b3d52: pal.jacket, 0xf3e9d2: pal.helmet };
+  scene.traverse(o => { if (o.material && o.material.color && !o.isSprite) { const h = o.material.color.getHex(); if (map[h]) { o.material = o.material.clone(); o.material.color.set(map[h]); } } });
+}
 
 // dust puffs
 const dustTex = glowTex('rgba(225,200,160,.9)', 'rgba(225,200,160,0)'); const dust = [];
@@ -266,10 +282,10 @@ window.initStory = async (story) => {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.drawImage(img, 0, 0, 256, 256);
   const id = g.getImageData(0, 0, 256, 256); for (let i = 0; i < id.data.length; i += 4) { const l = id.data[i]; id.data[i] = id.data[i + 1] = id.data[i + 2] = 255; id.data[i + 3] = l > 120 ? 255 : 0; }
   g.putImageData(id, 0, 0); stickerTex = new THREE.CanvasTexture(c);
-  riderA = makeRider(); riderB = makeRider(); scene.add(bikeA.root, bikeB.root, riderA.root, riderB.root);
+  riderA = makeRider(); riderB = makeRider(); scene.add(bikeA.root, bikeB.root, riderA.root, riderB.root); dog = makeDog(); scene.add(dog.root);
   await document.fonts.load('700 40px Poppins'); await document.fonts.ready; bolt = makeBolt(); scene.add(bolt.root); makeScreen();
   const L = ST.lines; const S0 = (n) => L.find(l => l.scene === n).start; ST.T = { ride0: 0, slipIn: S0('slip_in'), slip: S0('slip'), after: S0('after'), intro: S0('intro'), lesson: S0('lesson1'), l8: S0('lesson2'), l9: S0('lesson3'), outro: S0('outro'), end: ST.total };
-  applyTheme(ST.style); document.body.classList.add(ST.style || 'lowpoly3d');
+  applyPalette(ST.palette); applyTheme(ST.style); document.body.classList.add(ST.style || 'lowpoly3d');
 };
 
 function lineAt(t) { let cur = -1; ST.lines.forEach((l, i) => { if (l.start - 0.15 <= t) cur = i; }); return cur; }
@@ -306,16 +322,23 @@ window.renderAt = (t) => {
 
   if (showA) {
     // ---- story bike
-    const slipT = T.slip; let d, v, lean, pitch = 0, bikeFell = t >= slipT;
-    const dAt = (tt) => tt < T.slipIn ? lerp(16, 41, tt / T.slipIn) : lerp(41, D_SAND - 0.3, 1 - Math.pow(1 - clamp((tt - T.slipIn) / (slipT - T.slipIn)), 1.6));
-    const tc = Math.min(t, slipT); d = dAt(tc); v = (dAt(Math.min(tc + 0.05, slipT)) - dAt(Math.max(tc - 0.05, 0))) / 0.1;
-    const brakeT = T.slipIn + 0.55 * (slipT - T.slipIn); const braking = t > brakeT && t < slipT;
-    pitch = -0.11 * sm((tc - brakeT) / 0.4); lean = leanAt(d, Math.max(v, 2.5)) + 0.06 * sm((tc - brakeT) / 0.4);
-    const bob = Math.sin(t * 6) * 0.012;
+    const inc = ST.incident || 'slip';
+    const slipT = T.slip; let d, v, lean, pitch = 0, bikeFell = inc === 'slip' && t >= slipT;
+    let dAt = (tt) => tt < T.slipIn ? lerp(16, 41, tt / T.slipIn) : lerp(41, D_SAND - 0.3, 1 - Math.pow(1 - clamp((tt - T.slipIn) / (slipT - T.slipIn)), 1.6));
+    if (inc === 'pothole') { const vP = (D_SAND - 0.3 - 41) / (slipT - T.slipIn), dur = T.intro - slipT;
+      dAt = (tt) => tt < T.slipIn ? lerp(16, 41, tt / T.slipIn) : tt <= slipT ? 41 + (tt - T.slipIn) * vP : (D_SAND - 0.3) + vP * dur * 0.5 * (1 - Math.pow(1 - clamp((tt - slipT) / dur), 2)); }
+    const tEnd = inc === 'pothole' ? T.lesson : slipT;
+    const tc = Math.min(t, tEnd); d = dAt(tc); v = (dAt(Math.min(tc + 0.05, tEnd)) - dAt(Math.max(tc - 0.05, 0))) / 0.1;
+    const brakeT = T.slipIn + 0.55 * (slipT - T.slipIn); const braking = inc !== 'pothole' && t > brakeT && (inc === 'dog' ? t < T.after + 0.5 : t < slipT);
+    const bu = clamp((t - slipT) / 0.6), bounce = inc === 'pothole' ? Math.sin(Math.PI * bu) : 0;
+    pitch = inc === 'pothole' ? 0.16 * bounce * Math.cos(bu * 9) : -0.11 * sm((tc - brakeT) / 0.4) * (inc === 'dog' ? 1 - sm((t - T.after) / 0.8) : 1);
+    lean = leanAt(d, Math.max(v, 2.5)) + (inc === 'pothole' ? 0.05 * bounce : 0.06 * sm((tc - brakeT) / 0.4));
+    const bob = Math.sin(t * 6) * 0.012 + 0.3 * bounce;
     bikeA.tailMat.emissiveIntensity = braking || bikeFell ? 2.2 : 0.1;
+    if (window.__patch) window.__patch.visible = inc !== 'dog';
     const pS = pathAt(D_SAND - 0.3), hS = pS.h; const tan = V(Math.cos(hS), 0, Math.sin(hS));
     if (!bikeFell) {
-      placeBike(bikeA, d, lean, pitch, d); bikeA.root.position.y = bob; poseRider(riderA, 0, 0, 0); riderA.root.rotation.set(0, 0, 0);
+      placeBike(bikeA, d, lean, pitch, d); bikeA.root.position.y = bob; poseRider(riderA, 0, inc === 'slip' ? 0 : sm((t - (inc === 'dog' ? T.after : T.after - 0.6)) / 0.6) * (1 - sm((t - T.intro - 1.0) / 0.6)), 0); riderA.root.rotation.set(0, 0, 0);
       bikeA.lean.add(riderA.root); riderA.root.position.set(-0.42, 1.14, 0);
       const bp = pathAt(d), a = lerp(1.32, 1.80, clamp(t / T.slipIn)) * Math.PI;
       // blend to the incident frame during the approach
@@ -323,6 +346,8 @@ window.renderAt = (t) => {
       const orb = V(bp.x + Math.cos(a) * 7.4, 2.2, bp.z + Math.sin(a) * 7.4);
       tmpFrame.position.set(pS.x, 0, pS.z); tmpFrame.rotation.y = -hS; tmpFrame.updateMatrixWorld(); const fp = tmpFrame.localToWorld(V(-3.2, 2.8, -11.8));
       camPos = orb.lerp(fp, wB); camLook = V(bp.x, 1.0, bp.z).lerp(tmpFrame.localToWorld(V(-0.5, 0.6, 0)), wB); focus.set(bp.x, 0, bp.z); skPos = tankWorld(bikeA);
+      if (inc === 'pothole' && t > slipT) { const wF = sm((t - slipT) / 0.9); tmpFrame.position.set(bp.x, 0, bp.z); tmpFrame.rotation.y = -bp.h; tmpFrame.updateMatrixWorld();
+        camPos.lerp(tmpFrame.localToWorld(V(-3.0 + 2.0 * clamp((t - slipT) / 6), 1.9, -8.0 + 2.0 * clamp((t - slipT) / 6))), wF); camLook.lerp(V(bp.x, 1.0, bp.z), wF); }
     } else {
       const tau = (t - slipT) * 0.65; const dB = slideD(tau, AB), dR = slideD(tau, AR);
       const spin = 0.7 * sm(tau / 2.2) * (-1); const slideAng = -hS + spin;
@@ -402,6 +427,11 @@ window.renderAt = (t) => {
   const so = showB ? sm((t - T.lesson) / 0.6) * (1 - sm((t - (T.outro - 0.3)) / 0.5)) : 0;
   screenMesh.visible = so > 0.01; screenMesh.material.opacity = so;
   screenMesh.position.set(0, -1.24 + 0.04 * Math.sin(t * 1.3), -5.2); screenMesh.scale.setScalar(0.9); screenMesh.rotation.set(-0.03, 0.05 * Math.sin(t * 0.9), 0);
+  { const incD = ST.incident || 'slip'; const su = clamp((t - (T.slip - 1.0)) / 2.4);
+    dog.root.visible = incD === 'dog' && showA && su > 0 && su < 1;
+    if (dog.root.visible) { const pD = pathAt(D_SAND + 4.2), nL = V(-Math.sin(pD.h), 0, Math.cos(pD.h)), off = lerp(-5.5, 5.5, su);
+      dog.root.position.set(pD.x + nL.x * off, 0, pD.z + nL.z * off); dog.root.rotation.y = Math.atan2(-nL.z, nL.x);
+      dog.legs.forEach((l, i) => { l.rotation.z = Math.sin(t * 17 + (i % 2) * Math.PI) * 0.95; }); dog.root.position.y = Math.abs(Math.sin(t * 17)) * 0.08; } }
   key.position.set(focus.x + 9, 7, focus.z + 15); key.target.position.copy(focus); key.target.updateMatrixWorld();
   fill.position.set(focus.x - 8, 6, focus.z - 10); fill.target.position.copy(focus);
   renderer.render(scene, camera);

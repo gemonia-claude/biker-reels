@@ -146,7 +146,7 @@ def run(script_path):
     wav_path = os.path.join(outdir, rid + ".mix.wav")
     sf.write(wav_path, mix[: int(total * SR)].astype(np.float32), SR)
 
-    story = {"total": total, "lines": lines, "mouth": mouth_env(lines, wavs, total), "screen": script.get("screen"), "patch_color": script.get("patch_color"), "style": script.get("style", "lowpoly3d"), "format": script.get("format", "bike")}
+    story = {"total": total, "lines": lines, "mouth": mouth_env(lines, wavs, total), "screen": script.get("screen"), "patch_color": script.get("patch_color"), "style": script.get("style", "lowpoly3d"), "format": script.get("format", "bike"), "incident": script.get("incident", "slip"), "palette": script.get("palette")}
     story_path = os.path.join(outdir, rid + ".story.json")
     json.dump(story, open(story_path, "w"))
 
@@ -165,7 +165,7 @@ def run(script_path):
     tags = {"style": script.get("style", "lowpoly3d"), "animation": script.get("animation", "bolt_toothy_v1"),
             "pace_wpm": round(words / speech * 60), "voice": vo["S"]["name"], "voice_speed": vo["S"].get("speed"),
             "music": "ambient_aminor_v1", "hook_type": script.get("hook_type", ""), "hook": lines[0]["text"],
-            "topic": script.get("topic", ""), "format": script.get("format", "bike"), "duration_s": total}
+            "topic": script.get("topic", ""), "format": script.get("format", "bike"), "incident": script.get("incident", "slip"), "duration_s": total}
     meta = {"id": rid, "style": script.get("style", "lowpoly3d"), "topic": script.get("topic", ""), "title": script.get("title", ""),
             "caption": script.get("caption", ""), "hashtags": script.get("hashtags", []), "duration": total, "tags": tags,
             "file": os.path.basename(final), "created": time.strftime("%Y-%m-%d %H:%M:%S")}
