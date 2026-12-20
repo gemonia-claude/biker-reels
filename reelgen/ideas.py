@@ -63,12 +63,17 @@ TECHNIQUES = """Standard, correct riding techniques (base the 3 tips on these, i
 INCIDENT_TEXT = {
  "slip": "On a bend he loses grip on a slippery patch ({hazard}), the bike goes down, he is fine.",
  "dog": "A stray dog suddenly runs across the road. He brakes firmly in a straight line and stops in time. Nobody falls, nobody is hurt.",
+ "cow": "A cow walks slowly across the road. He sees it early, brakes firmly in a straight line and stops in time. Nobody falls.",
+ "speedbreaker": "He takes an unmarked, badly painted speed breaker too fast at night. The bike jumps, he stays on, shaken but fine.",
  "pothole": "After rain he hits a hidden water filled pothole. The bike jolts hard and he stays on, shaken but fine.",
 }
 INCIDENT_TECH = {
+ "cow": "Cow technique ideas: cattle on highways are common near villages, expect them after a blind bend; brake straight and early, never swerve into the other lane; ride slower at dusk; a light horn tap, not a long blast, as it can startle them.",
+ "speedbreaker": "Speed breaker technique ideas: unpainted breakers are invisible at night so watch other vehicles' brake lights; slow before it, not on it; stand slightly on the pegs and keep arms loose; keep the throttle steady over the hump.",
  "dog": "Dog technique ideas: brake straight, never swerve; slow down near villages and at dusk; keep two fingers on the brake lever; a light horn tap early; dogs chase, so ease off and do not accelerate hard.",
  "pothole": "Pothole technique ideas: relax arms and let the bars move; stand slightly on the pegs; never brake into it, release the brake before; dark shiny patches after rain hide holes; follow the tyre line of the car ahead.",
 }
+INCIDENTS = ["slip", "dog", "pothole", "cow", "speedbreaker"]
 PALETTES = [("#ff7a3d","#2b3d52","#f3e9d2"),("#e63946","#22303c","#ffffff"),("#3ddc97","#3b2f4a","#ffe66d"),
             ("#4dabf7","#4a2f2f","#f3e9d2"),("#ffd23f","#1f2a36","#ff6b6b"),("#b388ff","#2e4036","#e8f1ff")]
 PROMPT = """You write viral Instagram Reels and YouTube Shorts scripts for an animated biker story channel. Goal: people must keep watching to the end.
@@ -252,9 +257,9 @@ def generate(n, guidance="", avoid=(), prefer=(), styles=None, formats=None):
                 "lines": [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]})
             continue
         hz = best[0] if best and random.random() < 0.6 else pool[i % len(pool)]
-        inc = random.choices(["slip", "dog", "pothole"], [0.4, 0.3, 0.3])[0]
+        inc = random.choices(INCIDENTS, [0.2, 0.2, 0.2, 0.2, 0.2])[0]
         if inc in avoid:
-            inc = random.choice([x for x in ["slip", "dog", "pothole"] if x not in avoid] or ["slip"])
+            inc = random.choice([x for x in INCIDENTS if x not in avoid] or ["slip"])
         itext = INCIDENT_TEXT[inc].format(hazard=hz)
         tech = TECHNIQUES + ("\n" + INCIDENT_TECH[inc] if inc in INCIDENT_TECH else "")
         for _try in range(3):
@@ -267,6 +272,10 @@ def generate(n, guidance="", avoid=(), prefer=(), styles=None, formats=None):
         color, title = HAZARDS[hz]
         if inc == "dog":
             color, title = "#0b1016", "Dog on the road"
+        elif inc == "cow":
+            color, title = "#0b1016", "Cow on the highway"
+        elif inc == "speedbreaker":
+            color, title = "#d9b22a", "Hidden speed breaker"
         elif inc == "pothole":
             color, title = "#0b1016", "Pothole after rain"
         lines = [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]

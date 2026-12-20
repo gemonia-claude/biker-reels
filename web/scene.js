@@ -202,6 +202,7 @@ function makeScreen() {
   screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.348), new THREE.MeshBasicMaterial({ map: screenTex, transparent: true, depthTest: false, toneMapped: false, fog: false }));
   screenMesh.renderOrder = 20; screenMesh.visible = false; camera.add(screenMesh); scene.add(camera); drawScreen(0);
 }
+const INC_MAP = { cow: 'dog', speedbreaker: 'pothole' };
 const bikeA = makeBike(), bikeB = makeBike(); let riderA, riderB, dog;
 function makeDog() {
   const root = new THREE.Group(), c = 0xc9a26b, d2 = 0x8a6a40;
@@ -322,7 +323,7 @@ window.renderAt = (t) => {
 
   if (showA) {
     // ---- story bike
-    const inc = ST.incident || 'slip';
+    const inc = INC_MAP[ST.incident] || ST.incident || 'slip';
     const slipT = T.slip; let d, v, lean, pitch = 0, bikeFell = inc === 'slip' && t >= slipT;
     let dAt = (tt) => tt < T.slipIn ? lerp(16, 41, tt / T.slipIn) : lerp(41, D_SAND - 0.3, 1 - Math.pow(1 - clamp((tt - T.slipIn) / (slipT - T.slipIn)), 1.6));
     if (inc === 'pothole') { const vP = (D_SAND - 0.3 - 41) / (slipT - T.slipIn), dur = T.intro - slipT;
@@ -427,10 +428,11 @@ window.renderAt = (t) => {
   const so = showB ? sm((t - T.lesson) / 0.6) * (1 - sm((t - (T.outro - 0.3)) / 0.5)) : 0;
   screenMesh.visible = so > 0.01; screenMesh.material.opacity = so;
   screenMesh.position.set(0, -1.24 + 0.04 * Math.sin(t * 1.3), -5.2); screenMesh.scale.setScalar(0.9); screenMesh.rotation.set(-0.03, 0.05 * Math.sin(t * 0.9), 0);
-  { const incD = ST.incident || 'slip'; const su = clamp((t - (T.slip - 1.0)) / 2.4);
+  { const incD = INC_MAP[ST.incident] || ST.incident || 'slip'; const su = clamp((t - (T.slip - 1.0)) / 2.4);
     dog.root.visible = incD === 'dog' && showA && su > 0 && su < 1;
     if (dog.root.visible) { const pD = pathAt(D_SAND + 4.2), nL = V(-Math.sin(pD.h), 0, Math.cos(pD.h)), off = lerp(-5.5, 5.5, su);
       dog.root.position.set(pD.x + nL.x * off, 0, pD.z + nL.z * off); dog.root.rotation.y = Math.atan2(-nL.z, nL.x);
+      const cow = ST.incident === 'cow'; dog.root.scale.setScalar(cow ? 2.9 : 1.7); if (cow && !dog.cow) { dog.cow = 1; dog.root.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.color.set(o.material.color.getHex() === 0xc9a26b ? 0xf2efe6 : 0x3a3330); } }); }
       dog.legs.forEach((l, i) => { l.rotation.z = Math.sin(t * 17 + (i % 2) * Math.PI) * 0.95; }); dog.root.position.y = Math.abs(Math.sin(t * 17)) * 0.08; } }
   key.position.set(focus.x + 9, 7, focus.z + 15); key.target.position.copy(focus); key.target.updateMatrixWorld();
   fill.position.set(focus.x - 8, 6, focus.z - 10); fill.target.position.copy(focus);
