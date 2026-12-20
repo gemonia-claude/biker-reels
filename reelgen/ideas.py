@@ -47,6 +47,19 @@ ANGLES = ["he was showing off to his friend riding behind", "it was the first da
           "he copied a trick from a video the night before", "he was racing a tempo truck for no reason", "it was a week after he got his licence",
           "he carried a huge bag of biryani on the tank", "the road looked perfectly dry", "his friend dared him to take the bend faster",
           "he had just washed the bike and felt like a hero"]
+TECHNIQUES = """Standard, correct riding techniques (base the 3 tips on these, in your own words; you may add another only if it is standard safe riding):
+- Look through the bend to the exit, not at the hazard (eyes go where the bike goes).
+- Finish braking in a straight line BEFORE the bend, release the brakes, then lean.
+- Roll the throttle on smoothly, never snap it shut or open it hard mid bend.
+- On sand, gravel or wet leaves keep the bike more upright and ride straight over the patch.
+- Relaxed arms and a light grip, tight arms make the bike twitchy.
+- Scan 10 to 12 seconds ahead and read the road: shiny means wet or oil, pale patches mean sand or dust.
+- Ride in the cleaner tyre track of the lane, the centre strip collects oil.
+- The first minutes of rain are the slipperiest, oil rises. Slow down then.
+- Wet painted lines, metal covers and diesel patches are slick even on a dry day. Cross them upright.
+- Squeeze brakes progressively, never grab the lever.
+- Check tyre pressure and tread every week, tyres are the only contact with the road.
+- Keep your knees gripping the tank and your weight steady so the bike stays settled."""
 PROMPT = """You write viral Instagram Reels and YouTube Shorts scripts for an animated biker story channel. Goal: people must keep watching to the end.
 Story: {name} is riding at {place}. Setup: {angle}. On a bend he loses grip on a slippery patch ({hazard}), the bike goes down,
 he is fine. Then the narrator reveals the real trick riders can use to avoid it.
@@ -71,6 +84,7 @@ Rules:
 - Lines 6, 7, 8 (lesson1, lesson2, lesson3) match the 3 tips in order. Line 9 (outro) is a short follow call that teases the next story.
 - Fast, tight, no filler words. The tone is lively and a little funny, never scary or graphic. Nobody is badly hurt.
 - Do not use em dashes. Do not give medical or legal advice. Riding advice must be correct, standard safe-riding practice.
+{techniques}
 {guidance}"""
 
 
@@ -171,10 +185,20 @@ EDIT_PROMPT = """You are a ruthless editor for viral short video scripts. Below 
 Fix it. Rewrite or sharpen any line that is boring, generic, confusing, forced, or does not make literal sense. The hook (first line) must
 make a stranger stop scrolling. The cheeky bait and switch double meaning must land clearly in 2 consecutive lines and stay PG-13 and fully innocent in its
 second meaning. Every line max 6 words. Tips must be specific and non obvious, max 34 characters, riding advice must be correct.
-Keep EXACTLY the same JSON keys, the same number of lines (9) and tips (3), and the same scene order. No em dashes.
+Tips must stay consistent with standard safe riding (no inventing techniques like dragging the rear brake in a bend). Keep EXACTLY the same JSON keys, the same number of lines (9) and tips (3), and the same scene order. No em dashes.
 Return ONLY the improved JSON.
 
 {script}"""
+
+
+def _good(d):
+    """Hard rules checked by code, so a weak script never reaches the video."""
+    try:
+        L = [l["text"] for l in d["lines"]]
+        n = [len(t.split()) for t in L]
+        return max(n) <= 7 and n[2] <= 5 and all(len(t) <= 34 for t in d["tips"]) and "—" not in "".join(L)
+    except Exception:
+        return False
 
 
 def _polish(d):
@@ -217,9 +241,13 @@ def generate(n, guidance="", avoid=(), prefer=(), styles=None, formats=None):
                 "lines": [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]})
             continue
         hz = best[0] if best and random.random() < 0.6 else pool[i % len(pool)]
-        d = _call(PROMPT.format(name=random.choice(NAMES), place=random.choice(PLACES), angle=random.choice(ANGLES), hazard=hz, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
+        for _try in range(3):
+            d = _call(PROMPT.format(name=random.choice(NAMES), place=random.choice(PLACES), angle=random.choice(ANGLES), hazard=hz, techniques=TECHNIQUES, scenes=", ".join(SCENES), guidance=("Guidance from past results: " + guidance) if guidance else ""))
+            if len(d.get("lines", [])) == 9 and len(d.get("tips", [])) == 3:
+                d = _polish(d)
+                if _good(d):
+                    break
         assert len(d["lines"]) == 9 and len(d["tips"]) == 3, "bad shape"
-        d = _polish(d)
         color, title = HAZARDS[hz]
         lines = [{"scene": SCENES[k], "speaker": "S", "text": _clean(l["text"]), "emph": _emph(l.get("emph"))} for k, l in enumerate(d["lines"])]
         lines[2]["gap"] = 1.5
