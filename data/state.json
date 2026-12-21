@@ -43,11 +43,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 916,
-          "likes": 13,
+          "views": 945,
+          "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-21 04:23"
+        "at": "2026-12-21 08:36"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 17,
           "comments": 0
         },
-        "at": "2026-12-21 04:23"
+        "at": "2026-12-21 08:36"
       }
     },
     "reel_20261220_081216_0": {
@@ -145,11 +145,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 151,
+          "views": 157,
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-21 04:23"
+        "at": "2026-12-21 08:36"
       }
     },
     "reel_20261220_132845_0": {
@@ -201,7 +201,7 @@
           "likes": 10,
           "comments": 0
         },
-        "at": "2026-12-21 04:24"
+        "at": "2026-12-21 08:36"
       }
     },
     "reel_20261220_160459_0": {
@@ -249,11 +249,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1151,
-          "likes": 21,
+          "views": 1160,
+          "likes": 20,
           "comments": 0
         },
-        "at": "2026-12-21 04:24"
+        "at": "2026-12-21 08:36"
       }
     },
     "reel_20261221_042700_0": {
@@ -294,7 +294,59 @@
         "instagram": "18100473239701144",
         "youtube": "-_e56JtXqYA"
       },
-      "posted_at": "2026-12-21 04:28:50"
+      "posted_at": "2026-12-21 04:28:50",
+      "stats": {
+        "instagram": {
+          "likes": 1,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 184,
+          "likes": 1,
+          "comments": 0
+        },
+        "at": "2026-12-21 08:36"
+      }
+    },
+    "reel_20261221_084104_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261221_084104_0.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261221_084104_0",
+        "style": "lowpoly3d",
+        "topic": "rain puddle",
+        "title": "Puddle On A Bend",
+        "caption": "Thought I looked like a hero until Goa's wet roads humbled me. Has your bike ever taken you down like this?",
+        "hashtags": [
+          "#MotoTips",
+          "#BikerLife",
+          "#GoaRide",
+          "#RideSafe",
+          "#MotorcycleLife"
+        ],
+        "duration": 17.48,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 205,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "warning",
+          "hook": "Never go all the way in.",
+          "topic": "rain puddle",
+          "format": "bike",
+          "incident": "slip",
+          "duration_s": 17.48
+        },
+        "file": "reel_20261221_084104_0.lowpoly3d.mp4",
+        "created": "2026-12-21 08:43:07"
+      },
+      "posted": {
+        "instagram": "17960387250341406",
+        "youtube": "F2L5lU2yGeo"
+      },
+      "posted_at": "2026-12-21 08:43:54"
     }
   },
   "tg_offset": 0
