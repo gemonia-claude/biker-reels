@@ -39,15 +39,15 @@
       "posted_at": "2026-12-19 17:38:03",
       "stats": {
         "instagram": {
-          "likes": 4,
+          "likes": 5,
           "comments": 0
         },
         "youtube": {
-          "views": 911,
+          "views": 916,
           "likes": 13,
           "comments": 0
         },
-        "at": "2026-12-20 16:03"
+        "at": "2026-12-21 04:23"
       }
     },
     "reel_20261220_040933_0": {
@@ -94,11 +94,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1036,
+          "views": 1051,
           "likes": 17,
           "comments": 0
         },
-        "at": "2026-12-20 16:03"
+        "at": "2026-12-21 04:23"
       }
     },
     "reel_20261220_081216_0": {
@@ -145,11 +145,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 69,
-          "likes": 1,
+          "views": 151,
+          "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-20 16:03"
+        "at": "2026-12-21 04:23"
       }
     },
     "reel_20261220_132845_0": {
@@ -197,11 +197,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 784,
+          "views": 1024,
           "likes": 10,
           "comments": 0
         },
-        "at": "2026-12-20 16:03"
+        "at": "2026-12-21 04:24"
       }
     },
     "reel_20261220_160459_0": {
@@ -242,7 +242,59 @@
         "instagram": "18102448394470888",
         "youtube": "Rzpg3Rwe6wM"
       },
-      "posted_at": "2026-12-20 16:08:43"
+      "posted_at": "2026-12-20 16:08:43",
+      "stats": {
+        "instagram": {
+          "likes": 6,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 1151,
+          "likes": 21,
+          "comments": 0
+        },
+        "at": "2026-12-21 04:24"
+      }
+    },
+    "reel_20261221_042700_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261221_042700_0.neon_wire.mp4",
+      "meta": {
+        "id": "reel_20261221_042700_0",
+        "style": "neon_wire",
+        "topic": "cow",
+        "title": "Cow On The Highway",
+        "caption": "Chasing a tempo at Lonavala almost ended very weirdly. Ever had a sudden staring contest on a ghat? What jumped in front of you?",
+        "hashtags": [
+          "#bikelifeindia",
+          "#motovlog",
+          "#lonavala",
+          "#riderstips",
+          "#ghatride"
+        ],
+        "duration": 18.44,
+        "tags": {
+          "style": "neon_wire",
+          "animation": "neon_wire_narrator_v1",
+          "pace_wpm": 188,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "warning",
+          "hook": "Never yank it this hard.",
+          "topic": "cow",
+          "format": "bike",
+          "incident": "cow",
+          "duration_s": 18.44
+        },
+        "file": "reel_20261221_042700_0.neon_wire.mp4",
+        "created": "2026-12-21 04:28:04"
+      },
+      "posted": {
+        "instagram": "18100473239701144",
+        "youtube": "-_e56JtXqYA"
+      },
+      "posted_at": "2026-12-21 04:28:50"
     }
   },
   "tg_offset": 0
