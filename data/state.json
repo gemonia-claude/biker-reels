@@ -47,7 +47,7 @@
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-22 08:27"
+        "at": "2026-12-22 13:33"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-22 08:27"
+        "at": "2026-12-22 13:34"
       }
     },
     "reel_20261220_081216_0": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-22 08:27"
+        "at": "2026-12-22 13:34"
       }
     },
     "reel_20261220_132845_0": {
@@ -197,11 +197,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1180,
+          "views": 1175,
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-22 08:27"
+        "at": "2026-12-22 13:34"
       }
     },
     "reel_20261220_160459_0": {
@@ -249,11 +249,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1198,
+          "views": 1199,
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-22 08:27"
+        "at": "2026-12-22 13:34"
       }
     },
     "reel_20261221_042700_0": {
@@ -301,11 +301,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 241,
+          "views": 253,
           "likes": 1,
           "comments": 0
         },
-        "at": "2026-12-22 08:27"
+        "at": "2026-12-22 13:34"
       }
     },
     "reel_20261221_084104_0": {
@@ -353,11 +353,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1197,
+          "views": 1198,
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-22 08:27"
+        "at": "2026-12-22 13:34"
       }
     },
     "reel_20261222_042104_0": {
@@ -405,11 +405,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 768,
-          "likes": 16,
+          "views": 1076,
+          "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-22 08:27"
+        "at": "2026-12-22 13:34"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -450,7 +450,59 @@
         "instagram": "18089148137364421",
         "youtube": "ZXEgYYr69CM"
       },
-      "posted_at": "2026-12-22 08:44:10"
+      "posted_at": "2026-12-22 08:44:10",
+      "stats": {
+        "instagram": {
+          "likes": 0,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 375,
+          "likes": 10,
+          "comments": 0
+        },
+        "at": "2026-12-22 13:34"
+      }
+    },
+    "reel_20261222_133650_0_1": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261222_133650_0_1.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261222_133650_0_1",
+        "style": "lowpoly3d",
+        "topic": "rain puddle",
+        "title": "Puddle On A Bend",
+        "caption": "Pushed too hard on an old Hyderabad bend and paid the price. Wet patches do not forgive! Ever slipped on a turn like this?",
+        "hashtags": [
+          "#BikerLife",
+          "#HyderabadRiders",
+          "#MotoTips",
+          "#SafeRiding",
+          "#RiderCommunity"
+        ],
+        "duration": 17.44,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 193,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "question",
+          "hook": "Ever get soaked on a ride?",
+          "topic": "rain puddle",
+          "format": "bike",
+          "incident": "slip",
+          "duration_s": 17.44
+        },
+        "file": "reel_20261222_133650_0_1.lowpoly3d.mp4",
+        "created": "2026-12-22 13:39:29"
+      },
+      "posted": {
+        "instagram": "18067672715528939",
+        "youtube": "HlZZzNh3wnw"
+      },
+      "posted_at": "2026-12-22 13:41:06"
     }
   },
   "tg_offset": 0,
@@ -459,7 +511,7 @@
       "topic": "rain puddle",
       "style": "lowpoly3d",
       "why": "best yesterday",
-      "made": 1
+      "made": 2
     }
   }
 }
