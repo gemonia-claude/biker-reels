@@ -43,11 +43,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1036,
+          "views": 1047,
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-21 16:18"
+        "at": "2026-12-22 04:17"
       }
     },
     "reel_20261220_040933_0": {
@@ -94,11 +94,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1131,
+          "views": 1160,
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-21 16:18"
+        "at": "2026-12-22 04:18"
       }
     },
     "reel_20261220_081216_0": {
@@ -145,11 +145,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 160,
+          "views": 164,
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-21 16:18"
+        "at": "2026-12-22 04:18"
       }
     },
     "reel_20261220_132845_0": {
@@ -197,11 +197,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1020,
+          "views": 1022,
           "likes": 10,
           "comments": 0
         },
-        "at": "2026-12-21 16:18"
+        "at": "2026-12-22 04:18"
       }
     },
     "reel_20261220_160459_0": {
@@ -249,11 +249,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1155,
-          "likes": 20,
+          "views": 1198,
+          "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-21 16:18"
+        "at": "2026-12-22 04:18"
       }
     },
     "reel_20261221_042700_0": {
@@ -301,11 +301,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 218,
+          "views": 241,
           "likes": 1,
           "comments": 0
         },
-        "at": "2026-12-21 16:18"
+        "at": "2026-12-22 04:18"
       }
     },
     "reel_20261221_084104_0": {
@@ -353,12 +353,52 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1190,
-          "likes": 15,
+          "views": 1197,
+          "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-21 16:18"
+        "at": "2026-12-22 04:18"
       }
+    },
+    "reel_20261222_042104_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261222_042104_0.bright_day.mp4",
+      "meta": {
+        "id": "reel_20261222_042104_0",
+        "style": "bright_day",
+        "topic": "sand",
+        "title": "Sand On A Bend",
+        "caption": "Day one with the new beast and Goa roads had other plans! Sand on corners is tricky business. Have you ever dropped a brand new bike?",
+        "hashtags": [
+          "#bikelife",
+          "#motovlog",
+          "#goaride",
+          "#riderstips",
+          "#bikergram"
+        ],
+        "duration": 17.56,
+        "tags": {
+          "style": "bright_day",
+          "animation": "bright_day_narrator_v1",
+          "pace_wpm": 195,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "warning",
+          "hook": "She went down on me.",
+          "topic": "sand",
+          "format": "bike",
+          "incident": "slip",
+          "duration_s": 17.56
+        },
+        "file": "reel_20261222_042104_0.bright_day.mp4",
+        "created": "2026-12-22 04:23:36"
+      },
+      "posted": {
+        "instagram": "17911410885655831",
+        "youtube": "KNotWgiAc8M"
+      },
+      "posted_at": "2026-12-22 04:25:14"
     }
   },
   "tg_offset": 0
