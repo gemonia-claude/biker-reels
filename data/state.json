@@ -47,7 +47,7 @@
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-22 04:17"
+        "at": "2026-12-22 08:27"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-22 04:18"
+        "at": "2026-12-22 08:27"
       }
     },
     "reel_20261220_081216_0": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-22 04:18"
+        "at": "2026-12-22 08:27"
       }
     },
     "reel_20261220_132845_0": {
@@ -197,11 +197,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1022,
-          "likes": 10,
+          "views": 1180,
+          "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-22 04:18"
+        "at": "2026-12-22 08:27"
       }
     },
     "reel_20261220_160459_0": {
@@ -253,7 +253,7 @@
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-22 04:18"
+        "at": "2026-12-22 08:27"
       }
     },
     "reel_20261221_042700_0": {
@@ -305,7 +305,7 @@
           "likes": 1,
           "comments": 0
         },
-        "at": "2026-12-22 04:18"
+        "at": "2026-12-22 08:27"
       }
     },
     "reel_20261221_084104_0": {
@@ -357,7 +357,7 @@
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-22 04:18"
+        "at": "2026-12-22 08:27"
       }
     },
     "reel_20261222_042104_0": {
@@ -398,8 +398,68 @@
         "instagram": "17911410885655831",
         "youtube": "KNotWgiAc8M"
       },
-      "posted_at": "2026-12-22 04:25:14"
+      "posted_at": "2026-12-22 04:25:14",
+      "stats": {
+        "instagram": {
+          "likes": 1,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 768,
+          "likes": 16,
+          "comments": 0
+        },
+        "at": "2026-12-22 08:27"
+      }
+    },
+    "reel_20261222_084149_0_1": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261222_084149_0_1.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261222_084149_0_1",
+        "style": "lowpoly3d",
+        "topic": "rain puddle",
+        "title": "Puddle On A Bend",
+        "caption": "Brand new bike kissed the Ooty mud on day one. Total heartbreak! Have you ever dropped your machine right out of the showroom?",
+        "hashtags": [
+          "#bikelife",
+          "#ootyride",
+          "#motovlog",
+          "#bikersofindia",
+          "#safepassage"
+        ],
+        "duration": 16.06,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 220,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "She went down on day one.",
+          "topic": "rain puddle",
+          "format": "bike",
+          "incident": "slip",
+          "duration_s": 16.06
+        },
+        "file": "reel_20261222_084149_0_1.lowpoly3d.mp4",
+        "created": "2026-12-22 08:43:23"
+      },
+      "posted": {
+        "instagram": "18089148137364421",
+        "youtube": "ZXEgYYr69CM"
+      },
+      "posted_at": "2026-12-22 08:44:10"
     }
   },
-  "tg_offset": 0
+  "tg_offset": 0,
+  "themes": {
+    "2026-12-22": {
+      "topic": "rain puddle",
+      "style": "lowpoly3d",
+      "why": "best yesterday",
+      "made": 1
+    }
+  }
 }
