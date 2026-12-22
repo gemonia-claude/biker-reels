@@ -39,7 +39,7 @@
       "posted_at": "2026-12-19 17:38:03",
       "stats": {
         "instagram": {
-          "likes": 5,
+          "likes": 4,
           "comments": 0
         },
         "youtube": {
@@ -47,7 +47,7 @@
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-22 13:33"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-22 13:34"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261220_081216_0": {
@@ -141,7 +141,7 @@
       "posted_at": "2026-12-20 08:14:05",
       "stats": {
         "instagram": {
-          "likes": 3,
+          "likes": 2,
           "comments": 0
         },
         "youtube": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-22 13:34"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261220_132845_0": {
@@ -197,11 +197,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1175,
+          "views": 1181,
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-22 13:34"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261220_160459_0": {
@@ -249,11 +249,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1199,
+          "views": 1200,
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-22 13:34"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261221_042700_0": {
@@ -301,11 +301,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 253,
-          "likes": 1,
+          "views": 258,
+          "likes": 2,
           "comments": 0
         },
-        "at": "2026-12-22 13:34"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261221_084104_0": {
@@ -353,11 +353,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1198,
+          "views": 1197,
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-22 13:34"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261222_042104_0": {
@@ -405,11 +405,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1076,
+          "views": 1074,
           "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-22 13:34"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -457,11 +457,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 375,
+          "views": 376,
           "likes": 10,
           "comments": 0
         },
-        "at": "2026-12-22 13:34"
+        "at": "2026-12-22 16:21"
       }
     },
     "reel_20261222_133650_0_1": {
@@ -502,7 +502,59 @@
         "instagram": "18067672715528939",
         "youtube": "HlZZzNh3wnw"
       },
-      "posted_at": "2026-12-22 13:41:06"
+      "posted_at": "2026-12-22 13:41:06",
+      "stats": {
+        "instagram": {
+          "likes": 1,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 778,
+          "likes": 6,
+          "comments": 0
+        },
+        "at": "2026-12-22 16:21"
+      }
+    },
+    "reel_20261222_163216_0_1": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261222_163216_0_1.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261222_163216_0_1",
+        "style": "lowpoly3d",
+        "topic": "rain puddle",
+        "title": "Puddle On A Bend",
+        "caption": "Tried a viral YouTube lean trick on an Ooty bend after heavy rain. Big mistake! Has a social media riding hack ever failed you in real life?",
+        "hashtags": [
+          "#bikereels",
+          "#motovlog",
+          "#ooty",
+          "#ridertips",
+          "#bikelife"
+        ],
+        "duration": 17.67,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 198,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "myth",
+          "hook": "Internet hacks make you lean deeper.",
+          "topic": "rain puddle",
+          "format": "bike",
+          "incident": "slip",
+          "duration_s": 17.67
+        },
+        "file": "reel_20261222_163216_0_1.lowpoly3d.mp4",
+        "created": "2026-12-22 16:33:58"
+      },
+      "posted": {
+        "instagram": "18366543013301878",
+        "youtube": "Iu4cbaQSZQc"
+      },
+      "posted_at": "2026-12-22 16:34:40"
     }
   },
   "tg_offset": 0,
@@ -511,7 +563,7 @@
       "topic": "rain puddle",
       "style": "lowpoly3d",
       "why": "best yesterday",
-      "made": 2
+      "made": 3
     }
   }
 }
