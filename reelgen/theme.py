@@ -1,63 +1,18 @@
-"""Two-day cycle.
-Test day: 4 reels with 4 different topics and animations.
-Winner day: the best reel of the test day gives its topic and animation to 4 new reels."""
+"""Every reel gets a different incident (and so a different animation). A hit comes back sooner."""
 import time
 from datetime import datetime, timedelta, timezone
+from statistics import median
 
 from . import ideas
 
 IST = timezone(timedelta(hours=5, minutes=30))
-LOOKS = ["lowpoly3d", "bright_day"]  # one per day, in turn (neon did much worse, so it is left out)
+LOOKS = ["lowpoly3d", "bright_day"]  # neon did much worse, so it is left out
 TAKES = [
     ("outcome_first", "it was the first day with his brand new bike"),
     ("question", "his friend dared him to go faster"),
     ("myth", "he copied a trick from a video the night before"),
     ("warning", "he was late for his sister's wedding"),
 ]
-
-
-def _ist_day(utc_text):
-    t = datetime.strptime(utc_text, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-    return t.astimezone(IST).date()
-
-
-def _incident(topic):
-    return topic if topic in ideas.INCIDENTS else "slip"
-
-
-def _points(r):
-    total = 0
-    for m in (r.get("stats") or {}).values():
-        if isinstance(m, dict):
-            total += m.get("views", 0) + 30 * (m.get("likes", 0) + m.get("comments", 0))
-    return total
-
-
-def winner(st, day):
-    """Topic and look of the best posted reel of that day, or None if there is nothing to judge."""
-    found = []
-    for r in st["reels"].values():
-        tags = r.get("meta", {}).get("tags", {})
-        if r.get("status") != "posted" or not r.get("posted_at") or _ist_day(r["posted_at"]) != day:
-            continue
-        if tags.get("topic") in set(ideas.HAZARDS) | set(ideas.INCIDENTS) - {"slip"} and _points(r) > 0:
-            found.append((_points(r), tags["topic"], tags.get("style", LOOKS[0])))
-    return list(max(found)[1:]) if found else None
-
-
-def plan_for(st, today):
-    """Return (mode, 4 pairs of [topic, look])."""
-    themes = st.setdefault("themes", {})
-    yesterday = today - timedelta(days=1)
-    if themes.get(yesterday.isoformat(), {}).get("mode") == "test":
-        best = winner(st, yesterday)
-        if best:
-            return "winner", [best] * 4
-    n = today.toordinal()
-    hazards = list(ideas.HAZARDS)
-    incidents = [ideas.INCIDENTS[(n + i) % len(ideas.INCIDENTS)] for i in range(4)]  # 4 of the 5, rotating
-    topics = [hazards[n % len(hazards)] if x == "slip" else x for x in incidents]
-    return "test", [[t, LOOKS[(n + i) % len(LOOKS)]] for i, t in enumerate(topics)]
 
 
 def _patient(call):
@@ -76,35 +31,78 @@ def _patient(call):
     return run
 
 
+# name: (story setup, extra riding technique, on-screen title)
+NEW = {
+    "truck": ("A truck pulls out of a side road and blocks the lane. The rider brakes hard and stops just in time.",
+              "For trucks: look for turning wheels, do not assume the driver saw you, brake while upright.", "Truck pulling out"),
+    "cardoor": ("A parked car door swings open right in front of the rider, who stops just in time.",
+                "For parked cars: ride about a door's width away and watch for heads and brake lights inside.", "Car door opening"),
+    "rockfall": ("Rocks tumble onto a hill road ahead and the rider stops just in time.",
+                 "For hill roads: slow before blind corners, watch the slope, never stop under loose rock.", "Rocks on the road"),
+    "ball": ("A ball bounces across the road and a child runs after it. The rider stops just in time.",
+             "For balls: expect a child to follow, cover the brake and slow at once.", "Ball then a child"),
+}
+
+
+def _register():
+    for key, (story, technique, _) in NEW.items():
+        if key not in ideas.INCIDENTS:
+            ideas.INCIDENTS.append(key)
+        ideas.INCIDENT_TEXT[key], ideas.INCIDENT_TECH[key] = story, technique
+
+
+def hit(st):
+    """Incident of a recent reel with at least 3 times the median YouTube views, or None."""
+    seen = [(r.get("stats", {}).get("youtube", {}).get("views"), r["meta"]["tags"].get("incident"))
+            for r in list(st["reels"].values())[-20:] if r.get("status") == "posted"]
+    seen = [x for x in seen if x[0] is not None]
+    if len(seen) < 5:
+        return None
+    best = max(seen, key=lambda x: x[0])
+    return best[1] if best[0] >= 3 * median(v for v, _ in seen) and best[0] > 0 else None
+
+
+def pick(st, today_used):
+    """A hit comes back once a day. Otherwise the incident that has waited longest."""
+    last = {}
+    for i, r in enumerate(st["reels"].values()):
+        last[r.get("meta", {}).get("tags", {}).get("incident")] = i
+    free = [k for k in ideas.INCIDENTS if k not in today_used] or list(ideas.INCIDENTS)
+    winner = hit(st)
+    return winner if winner in free else min(free, key=lambda k: last.get(k, -1))
+
+
 def scripts(n, st, guidance=""):
-    today = datetime.now(IST).date()
-    themes = st.setdefault("themes", {})
-    if today.isoformat() not in themes:
-        mode, plan = plan_for(st, today)
-        themes[today.isoformat()] = {"mode": mode, "plan": plan, "made": 0}
-    day = themes[today.isoformat()]
-    if "plan" not in day:  # a day that was started by the older version of this file
-        day["mode"], day["plan"] = "winner", [[day["topic"], day["style"]]] * 4
+    _register()
+    now = datetime.now(IST)
+    day = st.setdefault("themes", {}).setdefault(now.date().isoformat(), {})
+    used_today = day.setdefault("used", [])
     saved = ideas.INCIDENTS, ideas.HAZARDS, ideas.ANGLES, ideas._call
     out = []
     try:
         ideas._call = _patient(saved[3])
         for _ in range(n):
-            k = day["made"] % 4
-            topic, style = day["plan"][k]
-            print(day["mode"], "day | topic:", topic, "| look:", style)
-            # same length as before, because generate() uses one weight per entry
-            ideas.INCIDENTS = [_incident(topic)] * len(saved[0])
-            ideas.HAZARDS = {topic: saved[1][topic]} if topic in saved[1] else saved[1]
-            hook, angle = TAKES[k]
+            ideas.INCIDENTS = saved[0]
+            inc, count = pick(st, used_today), len(st["reels"]) + len(out)
+            # same length as the real list, because generate() uses one weight per entry (5 weights)
+            ideas.INCIDENTS = [inc] * 5
+            hazards = list(saved[1])
+            hz = hazards[count % len(hazards)]
+            ideas.HAZARDS = {hz: saved[1][hz]}
+            hook, angle = TAKES[count % len(TAKES)]
             ideas.ANGLES = [angle]
             used = [r["meta"].get("caption", "") for r in list(st["reels"].values())[-4:]]
-            extra = (f'Use hook_type "{hook}". Write a new story and new tips wording, '
-                     f"unlike these recent captions: {' / '.join(used)}")
-            out += ideas.generate(1, (guidance + " " if guidance else "") + extra,
-                                  styles=[style], formats=["bike"])
-            out[-1]["id"] += f'_{len(out)}'  # keeps ids different when several are made in one run
-            day["made"] += 1
+            extra = (f'Use hook_type "{hook}". Line 1 is heard over the dangerous moment itself. '
+                     f"Write a new story and new tips wording, unlike these recent captions: {' / '.join(used)}")
+            sc = ideas.generate(1, (guidance + " " if guidance else "") + extra,
+                                styles=[LOOKS[count % len(LOOKS)]], formats=["bike"])[0]
+            sc["id"] += f"_{len(out)}"  # keeps ids different when several are made in one run
+            if inc in NEW:
+                title = NEW[inc][2]
+                sc["title"], sc["patch_color"] = title, "#0b1016"
+                sc["screen"]["title"] = "KEY TIP  |  " + title.upper()
+            out.append(sc)
+            used_today.append(inc)
     finally:
         ideas.INCIDENTS, ideas.HAZARDS, ideas.ANGLES, ideas._call = saved
     return out

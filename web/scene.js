@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { applyWorld, pickWorld } from './worlds.js';
+import { ACTORS } from './actors.js';
 
 const W = 720, H = 1280;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -21,7 +22,7 @@ function curv(d) { const w = 3; return (1 / R) * Math.min(sm((d - (L1 - w)) / (2
 
 // ------------------------------------------------------------------ renderer / scene
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.setPixelRatio(1.5); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35;
 const scene = new THREE.Scene();
@@ -203,7 +204,7 @@ function makeScreen() {
   screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.348), new THREE.MeshBasicMaterial({ map: screenTex, transparent: true, depthTest: false, toneMapped: false, fog: false }));
   screenMesh.renderOrder = 20; screenMesh.visible = false; camera.add(screenMesh); scene.add(camera); drawScreen(0);
 }
-const INC_MAP = { cow: 'dog', speedbreaker: 'pothole' };
+const INC_MAP = { truck: 'dog', cardoor: 'dog', rockfall: 'dog', ball: 'dog',  cow: 'dog', speedbreaker: 'pothole' };
 const bikeA = makeBike(), bikeB = makeBike(); let riderA, riderB, dog;
 function makeDog() {
   const root = new THREE.Group(), c = 0xc9a26b, d2 = 0x8a6a40;
@@ -276,7 +277,7 @@ function applyTheme(style) {
     ground.material = new THREE.MeshBasicMaterial({ color: 0x03040a });
   }
 }
-let worldCam = null;
+let worldCam = null, actor = null;
 window.initStory = async (story) => {
   ST = story;
   if (ST.screen) { SCREEN_TITLE = ST.screen.title; ST.screen.tips.forEach((x, i) => { TIPS[i] = x; }); }
@@ -286,6 +287,7 @@ window.initStory = async (story) => {
   const id = g.getImageData(0, 0, 256, 256); for (let i = 0; i < id.data.length; i += 4) { const l = id.data[i]; id.data[i] = id.data[i + 1] = id.data[i + 2] = 255; id.data[i + 3] = l > 120 ? 255 : 0; }
   g.putImageData(id, 0, 0); stickerTex = new THREE.CanvasTexture(c);
   riderA = makeRider(); riderB = makeRider(); scene.add(bikeA.root, bikeB.root, riderA.root, riderB.root); dog = makeDog(); scene.add(dog.root);
+  if (ACTORS[ST.incident]) { const made = ACTORS[ST.incident](); const hold = new THREE.Group(); hold.add(made.g); actor = { g: hold, move: made.move }; scene.add(hold); }
   await document.fonts.load('700 40px Poppins'); await document.fonts.ready; bolt = makeBolt(); scene.add(bolt.root); makeScreen();
   const L = ST.lines; const S0 = (n) => L.find(l => l.scene === n).start; ST.T = { ride0: 0, slipIn: S0('slip_in'), slip: S0('slip'), after: S0('after'), intro: S0('intro'), lesson: S0('lesson1'), l8: S0('lesson2'), l9: S0('lesson3'), outro: S0('outro'), end: ST.total };
   applyPalette(ST.palette); applyTheme(ST.style); document.body.classList.add(ST.style || 'lowpoly3d');
@@ -343,7 +345,7 @@ window.renderAt = (t) => {
     const pS = pathAt(D_SAND - 0.3), hS = pS.h; const tan = V(Math.cos(hS), 0, Math.sin(hS));
     if (!bikeFell) {
       placeBike(bikeA, d, lean, pitch, d); bikeA.root.position.y = bob; poseRider(riderA, 0, inc === 'slip' ? 0 : sm((t - (inc === 'dog' ? T.after : T.after - 0.6)) / 0.6) * (1 - sm((t - T.intro - 1.0) / 0.6)), 0); riderA.root.rotation.set(0, 0, 0);
-      bikeA.lean.add(riderA.root); riderA.root.position.set(-0.42, 1.14, 0);
+      bikeA.lean.add(riderA.root); riderA.root.rotation.set(0, 0, 0); riderA.root.position.set(-0.42, 1.14, 0);
       const bp = pathAt(d), a = lerp(1.32, 1.80, clamp(t / T.slipIn)) * Math.PI;
       // blend to the incident frame during the approach
       const wB = sm((t - (T.slipIn - 0.5)) / (slipT - T.slipIn + 0.5));
@@ -414,6 +416,11 @@ window.renderAt = (t) => {
   }
 
   if (worldCam) worldCam(t, camPos, camLook, showB);
+  // things that block the road get a view from behind the rider, so both are in the picture
+  if (showA && t > T.slipIn && t < T.intro && (actor || ST.incident === 'cow')) {
+    const k = clamp((t - T.slipIn) / (T.intro - T.slipIn)), a1 = pathAt(D_SAND - 8.5 + 1.5 * k), a2 = pathAt(D_SAND + 3), side = 1.8;
+    camPos = V(a1.x - Math.sin(a1.h) * side, 3.6, a1.z + Math.cos(a1.h) * side); camLook = V(a2.x, 0.7, a2.z);
+  }
   camera.position.copy(camPos); camera.lookAt(camLook);
   const liS = lineAt(t), spk = liS >= 0 ? (L[liS].speaker || 'S') : 'S';
   if (skPos && ST.bolt) { bolt.root.visible = true; bolt.root.position.set(skPos.x, skPos.y + 0.05 * Math.sin(t * 2.2), skPos.z);
@@ -433,7 +440,9 @@ window.renderAt = (t) => {
   screenMesh.visible = so > 0.01; screenMesh.material.opacity = so;
   screenMesh.position.set(0, -1.24 + 0.04 * Math.sin(t * 1.3), -5.2); screenMesh.scale.setScalar(0.9); screenMesh.rotation.set(-0.03, 0.05 * Math.sin(t * 0.9), 0);
   { const incD = INC_MAP[ST.incident] || ST.incident || 'slip'; const su = clamp((t - (T.slip - 1.0)) / 2.4);
-    dog.root.visible = incD === 'dog' && showA && su > 0 && su < 1;
+    dog.root.visible = !actor && incD === 'dog' && showA && su > 0 && su < 1;
+    if (actor) { const pA = pathAt(D_SAND + 4.2); actor.g.visible = showA && su > 0; actor.g.position.set(pA.x, 0, pA.z); actor.g.rotation.y = -pA.h - Math.PI / 2;
+      actor.move(su); }
     if (dog.root.visible) { const pD = pathAt(D_SAND + 4.2), nL = V(-Math.sin(pD.h), 0, Math.cos(pD.h)), off = lerp(-5.5, 5.5, su);
       dog.root.position.set(pD.x + nL.x * off, 0, pD.z + nL.z * off); dog.root.rotation.y = Math.atan2(-nL.z, nL.x);
       const cow = ST.incident === 'cow'; dog.root.scale.setScalar(cow ? 2.9 : 1.7); if (cow && !dog.cow) { dog.cow = 1; dog.root.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.color.set(o.material.color.getHex() === 0xc9a26b ? 0xf2efe6 : 0x3a3330); } }); }
@@ -450,4 +459,12 @@ window.renderAt = (t) => {
   let f = Math.max(1 - clamp(t / 0.5), clamp((t - (T.end - 0.8)) / 0.8)); const cut = T.lesson; f = Math.max(f, 1 - clamp(Math.abs(t - cut) / 0.4));
   fadeEl.style.opacity = f;
   mascotEl.style.opacity = 0;
+};
+
+// Cold open: the first second shows the dangerous moment, then the story starts from the beginning.
+const storyFrame = window.renderAt;
+window.renderAt = (t) => {
+  if (t >= 1.0 || ST.format === 'tips') return storyFrame(t);
+  storyFrame(ST.T.slip + 0.15 + t * 0.55);
+  capEl.textContent = ST.lines[0].text; capEl.className = ''; capEl.style.opacity = 1; fadeEl.style.opacity = 0;
 };

@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 }).listen(0, async () => {
   const port = server.address().port;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
+  const page = await browser.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: 1.5 });
   page.on('console', m => { if (m.type() === 'error') console.log('page:', m.text()); });
   page.on('pageerror', e => console.log('pageerror:', e.message));
   await page.goto(`http://localhost:${port}/index.html`);
