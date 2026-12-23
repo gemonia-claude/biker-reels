@@ -1,5 +1,6 @@
-"""Daily theme: yesterday's best topic becomes today's 4 reels, each told in a different way.
-The topic and the look change every day."""
+"""Two-day cycle.
+Test day: 4 reels with 4 different topics and animations.
+Winner day: the best reel of the test day gives its topic and animation to 4 new reels."""
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -32,26 +33,31 @@ def _points(r):
     return total
 
 
-def pick(st, today):
-    """Return (topic, why). Never repeats the animation of the last themed day."""
+def winner(st, day):
+    """Topic and look of the best posted reel of that day, or None if there is nothing to judge."""
+    found = []
+    for r in st["reels"].values():
+        tags = r.get("meta", {}).get("tags", {})
+        if r.get("status") != "posted" or not r.get("posted_at") or _ist_day(r["posted_at"]) != day:
+            continue
+        if tags.get("topic") in set(ideas.HAZARDS) | set(ideas.INCIDENTS) - {"slip"} and _points(r) > 0:
+            found.append((_points(r), tags["topic"], tags.get("style", LOOKS[0])))
+    return list(max(found)[1:]) if found else None
+
+
+def plan_for(st, today):
+    """Return (mode, 4 pairs of [topic, look])."""
     themes = st.setdefault("themes", {})
-    past = sorted(d for d in themes if d < today.isoformat())
-    last = _incident(themes[past[-1]]["topic"]) if past else None
-    recent = {themes[d]["topic"] for d in past[-2:]}
-    known = set(ideas.HAZARDS) | set(ideas.INCIDENTS) - {"slip"}
-    for days, why in ((1, "best yesterday"), (7, "best of the last 7 days")):
-        found = []
-        for r in st["reels"].values():
-            topic = r.get("meta", {}).get("tags", {}).get("topic")
-            if r.get("status") != "posted" or topic not in known or not r.get("posted_at"):
-                continue
-            age = (today - _ist_day(r["posted_at"])).days
-            if 1 <= age <= days and topic not in recent and _incident(topic) != last:
-                found.append((_points(r), topic))
-        if found:
-            return max(found)[1], why
-    spare = [t for t in ideas.INCIDENTS[1:] + list(ideas.HAZARDS) if t not in recent and _incident(t) != last]
-    return spare[today.toordinal() % len(spare)], "no results to judge, so a fresh topic"
+    yesterday = today - timedelta(days=1)
+    if themes.get(yesterday.isoformat(), {}).get("mode") == "test":
+        best = winner(st, yesterday)
+        if best:
+            return "winner", [best] * 4
+    n = today.toordinal()
+    hazards = list(ideas.HAZARDS)
+    incidents = [ideas.INCIDENTS[(n + i) % len(ideas.INCIDENTS)] for i in range(4)]  # 4 of the 5, rotating
+    topics = [hazards[n % len(hazards)] if x == "slip" else x for x in incidents]
+    return "test", [[t, LOOKS[(n + i) % len(LOOKS)]] for i, t in enumerate(topics)]
 
 
 def _patient(call):
@@ -74,26 +80,29 @@ def scripts(n, st, guidance=""):
     today = datetime.now(IST).date()
     themes = st.setdefault("themes", {})
     if today.isoformat() not in themes:
-        topic, why = pick(st, today)
-        themes[today.isoformat()] = {"topic": topic, "style": LOOKS[today.toordinal() % len(LOOKS)], "why": why, "made": 0}
+        mode, plan = plan_for(st, today)
+        themes[today.isoformat()] = {"mode": mode, "plan": plan, "made": 0}
     day = themes[today.isoformat()]
-    topic, inc = day["topic"], _incident(day["topic"])
-    print("today's theme:", topic, "| look:", day["style"], "| reason:", day["why"])
+    if "plan" not in day:  # a day that was started by the older version of this file
+        day["mode"], day["plan"] = "winner", [[day["topic"], day["style"]]] * 4
     saved = ideas.INCIDENTS, ideas.HAZARDS, ideas.ANGLES, ideas._call
     out = []
     try:
-        ideas.INCIDENTS = [inc] * len(saved[0])  # same length, because generate() uses one weight per entry
-        if topic in saved[1]:
-            ideas.HAZARDS = {topic: saved[1][topic]}
         ideas._call = _patient(saved[3])
         for _ in range(n):
-            hook, angle = TAKES[day["made"] % len(TAKES)]
+            k = day["made"] % 4
+            topic, style = day["plan"][k]
+            print(day["mode"], "day | topic:", topic, "| look:", style)
+            # same length as before, because generate() uses one weight per entry
+            ideas.INCIDENTS = [_incident(topic)] * len(saved[0])
+            ideas.HAZARDS = {topic: saved[1][topic]} if topic in saved[1] else saved[1]
+            hook, angle = TAKES[k]
             ideas.ANGLES = [angle]
             used = [r["meta"].get("caption", "") for r in list(st["reels"].values())[-4:]]
-            extra = (f'Today has 4 reels on one topic. This is version {day["made"] % 4 + 1}. Use hook_type "{hook}". '
-                     f"Write a new story and new tips wording, unlike these recent captions: {' / '.join(used)}")
+            extra = (f'Use hook_type "{hook}". Write a new story and new tips wording, '
+                     f"unlike these recent captions: {' / '.join(used)}")
             out += ideas.generate(1, (guidance + " " if guidance else "") + extra,
-                                  styles=[day["style"]], formats=["bike"])
+                                  styles=[style], formats=["bike"])
             out[-1]["id"] += f'_{len(out)}'  # keeps ids different when several are made in one run
             day["made"] += 1
     finally:
