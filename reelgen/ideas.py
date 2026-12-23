@@ -107,7 +107,7 @@ Rules:
 def _models(key):
     if env.get("GEMINI_MODEL"):
         return [env.get("GEMINI_MODEL")]
-    out = []
+    out, lite = [], []
     try:
         r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
                          params={"key": key, "pageSize": 200}, timeout=30)
@@ -115,20 +115,22 @@ def _models(key):
             for m in r.json().get("models", []):
                 n = m["name"].split("/")[-1]
                 if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n \
-                        and not any(x in n for x in ("image", "tts", "live", "audio", "thinking", "exp", "preview", "lite", "omni")):
-                    out.append(n)
+                        and not any(x in n for x in ("image", "tts", "live", "audio", "thinking", "exp", "preview", "omni")):
+                    (lite if "lite" in n else out).append(n)
     except Exception:
         pass
     out.sort(reverse=True)
     pref = [m for m in MODELS if m in out]
-    return pref + [m for m in out if m not in pref] + [m for m in MODELS if m not in out]
+    main = pref + [m for m in out if m not in pref] + [m for m in MODELS if m not in out]
+    # lighter models come last: they are used as a backup when the big ones are overloaded
+    return main[:3] + sorted(lite, reverse=True)[:2]
 
 
 def _call(prompt):
     import time
     key = env.get("GEMINI_API_KEY", required=True)
     errs = []
-    ms = _models(key)[:4]
+    ms = _models(key)
     for m in [x for _ in range(2) for x in ms]:
         try:
             r = None
@@ -137,7 +139,7 @@ def _call(prompt):
                 if think:
                     cfg["thinkingConfig"] = {"thinkingBudget": 0}
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                                  params={"key": key}, timeout=100,
+                                  params={"key": key}, timeout=60,
                                   json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": cfg})
                 if r.status_code != 400:
                     break

@@ -23,7 +23,7 @@ def _patient(call):
             try:
                 return call(prompt)
             except RuntimeError as e:
-                if time.time() - start > 420:
+                if time.time() - start > 900:
                     raise
                 print("Gemini busy, trying again in", wait, "seconds:", e)
                 time.sleep(wait)
