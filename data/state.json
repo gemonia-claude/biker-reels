@@ -47,7 +47,7 @@
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261220_081216_0": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261220_132845_0": {
@@ -201,7 +201,7 @@
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261220_160459_0": {
@@ -249,11 +249,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1204,
+          "views": 1205,
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261221_042700_0": {
@@ -305,7 +305,7 @@
           "likes": 2,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261221_084104_0": {
@@ -357,7 +357,7 @@
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261222_042104_0": {
@@ -405,11 +405,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1210,
+          "views": 1213,
           "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -457,11 +457,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 550,
-          "likes": 11,
+          "views": 583,
+          "likes": 12,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261222_133650_0_1": {
@@ -513,7 +513,7 @@
           "likes": 3,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261222_163216_0_1": {
@@ -561,11 +561,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 973,
+          "views": 974,
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
     },
     "reel_20261223_042042_0_1": {
@@ -613,12 +613,52 @@
           "comments": 0
         },
         "youtube": {
-          "views": 252,
-          "likes": 2,
+          "views": 300,
+          "likes": 3,
           "comments": 0
         },
-        "at": "2026-12-23 08:28"
+        "at": "2026-12-23 13:33"
       }
+    },
+    "reel_20261223_133508_0_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261223_133508_0_0.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261223_133508_0_0",
+        "style": "lowpoly3d",
+        "topic": "speedbreaker",
+        "title": "Hidden Speed Breaker",
+        "caption": "New bike and Goa nights do not mix well. Have you ever survived a secret highway trap?",
+        "hashtags": [
+          "#GoaRides",
+          "#BikeLife",
+          "#RidingTips",
+          "#NightRide",
+          "#MotoVlog"
+        ],
+        "duration": 18.82,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 183,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "She launched me sky high tonight.",
+          "topic": "speedbreaker",
+          "format": "bike",
+          "incident": "speedbreaker",
+          "duration_s": 18.82
+        },
+        "file": "reel_20261223_133508_0_0.lowpoly3d.mp4",
+        "created": "2026-12-23 13:41:59"
+      },
+      "posted": {
+        "instagram": "18356972026269876",
+        "youtube": "G72M5Ok-KZw"
+      },
+      "posted_at": "2026-12-23 13:42:58"
     }
   },
   "tg_offset": 0,
@@ -633,7 +673,10 @@
       "topic": "dog",
       "style": "bright_day",
       "why": "best of the last 7 days",
-      "made": 1
+      "made": 1,
+      "used": [
+        "speedbreaker"
+      ]
     }
   }
 }
