@@ -39,15 +39,15 @@
       "posted_at": "2026-12-19 17:38:03",
       "stats": {
         "instagram": {
-          "likes": 4,
+          "likes": 3,
           "comments": 0
         },
         "youtube": {
-          "views": 1047,
+          "views": 1045,
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261220_040933_0": {
@@ -94,11 +94,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1160,
+          "views": 1161,
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261220_081216_0": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261220_132845_0": {
@@ -201,7 +201,7 @@
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261220_160459_0": {
@@ -245,15 +245,15 @@
       "posted_at": "2026-12-20 16:08:43",
       "stats": {
         "instagram": {
-          "likes": 6,
+          "likes": 5,
           "comments": 0
         },
         "youtube": {
-          "views": 1200,
+          "views": 1202,
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261221_042700_0": {
@@ -301,11 +301,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 258,
+          "views": 331,
           "likes": 2,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261221_084104_0": {
@@ -353,11 +353,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1197,
+          "views": 1198,
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261222_042104_0": {
@@ -405,11 +405,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1074,
+          "views": 1124,
           "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -457,11 +457,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 376,
-          "likes": 10,
+          "views": 541,
+          "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261222_133650_0_1": {
@@ -509,11 +509,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 778,
-          "likes": 6,
+          "views": 877,
+          "likes": 3,
           "comments": 0
         },
-        "at": "2026-12-22 16:21"
+        "at": "2026-12-23 04:19"
       }
     },
     "reel_20261222_163216_0_1": {
@@ -554,7 +554,59 @@
         "instagram": "18366543013301878",
         "youtube": "Iu4cbaQSZQc"
       },
-      "posted_at": "2026-12-22 16:34:40"
+      "posted_at": "2026-12-22 16:34:40",
+      "stats": {
+        "instagram": {
+          "likes": 1,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 966,
+          "likes": 16,
+          "comments": 0
+        },
+        "at": "2026-12-23 04:19"
+      }
+    },
+    "reel_20261223_042042_0_1": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261223_042042_0_1.bright_day.mp4",
+      "meta": {
+        "id": "reel_20261223_042042_0_1",
+        "style": "bright_day",
+        "topic": "dog",
+        "title": "Dog On The Road",
+        "caption": "First day on my new bike and Ooty rain almost ruined everything. A dog ran right across! How do you handle sudden animals on the road?",
+        "hashtags": [
+          "#motovlog",
+          "#bikelife",
+          "#ridingtips",
+          "#ooty",
+          "#bikersofindia"
+        ],
+        "duration": 16.01,
+        "tags": {
+          "style": "bright_day",
+          "animation": "bright_day_narrator_v1",
+          "pace_wpm": 216,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "Never grab it that hard.",
+          "topic": "dog",
+          "format": "bike",
+          "incident": "dog",
+          "duration_s": 16.01
+        },
+        "file": "reel_20261223_042042_0_1.bright_day.mp4",
+        "created": "2026-12-23 04:22:24"
+      },
+      "posted": {
+        "instagram": "17932705209441584",
+        "youtube": "IhzWHqNw0Pg"
+      },
+      "posted_at": "2026-12-23 04:24:18"
     }
   },
   "tg_offset": 0,
@@ -564,6 +616,12 @@
       "style": "lowpoly3d",
       "why": "best yesterday",
       "made": 3
+    },
+    "2026-12-23": {
+      "topic": "dog",
+      "style": "bright_day",
+      "why": "best of the last 7 days",
+      "made": 1
     }
   }
 }
