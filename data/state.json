@@ -47,7 +47,7 @@
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261220_081216_0": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261220_132845_0": {
@@ -201,7 +201,7 @@
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261220_160459_0": {
@@ -253,7 +253,7 @@
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261221_042700_0": {
@@ -301,11 +301,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 333,
+          "views": 335,
           "likes": 2,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261221_084104_0": {
@@ -357,7 +357,7 @@
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261222_042104_0": {
@@ -405,11 +405,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1213,
+          "views": 1212,
           "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -457,11 +457,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 583,
+          "views": 589,
           "likes": 12,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261222_133650_0_1": {
@@ -509,11 +509,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 880,
+          "views": 884,
           "likes": 3,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261222_163216_0_1": {
@@ -565,7 +565,7 @@
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261223_042042_0_1": {
@@ -613,11 +613,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 300,
+          "views": 347,
           "likes": 3,
           "comments": 0
         },
-        "at": "2026-12-23 13:33"
+        "at": "2026-12-23 16:20"
       }
     },
     "reel_20261223_133508_0_0": {
@@ -658,7 +658,54 @@
         "instagram": "18356972026269876",
         "youtube": "G72M5Ok-KZw"
       },
-      "posted_at": "2026-12-23 13:42:58"
+      "posted_at": "2026-12-23 13:42:58",
+      "stats": {
+        "instagram": {
+          "likes": 2,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 293,
+          "likes": 7,
+          "comments": 0
+        },
+        "at": "2026-12-23 16:20"
+      }
+    },
+    "reel_20261223_162318_0_0": {
+      "status": "approved",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261223_162318_0_0.bright_day.mp4",
+      "meta": {
+        "id": "reel_20261223_162318_0_0",
+        "style": "bright_day",
+        "topic": "truck",
+        "title": "Truck pulling out",
+        "caption": "Pushed too fast on a wet Ooty bend after a silly dare. A giant truck suddenly blocked my path! What is your golden rule for rain riding?",
+        "hashtags": [
+          "#bikersofindia",
+          "#ooty",
+          "#motovlog",
+          "#ridesafe",
+          "#superbikes"
+        ],
+        "duration": 19.24,
+        "tags": {
+          "style": "bright_day",
+          "animation": "bright_day_narrator_v1",
+          "pace_wpm": 201,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "question",
+          "hook": "Why do men fall so fast?",
+          "topic": "truck",
+          "format": "bike",
+          "incident": "truck",
+          "duration_s": 19.24
+        },
+        "file": "reel_20261223_162318_0_0.bright_day.mp4",
+        "created": "2026-12-23 16:27:04"
+      }
     }
   },
   "tg_offset": 0,
@@ -675,7 +722,8 @@
       "why": "best of the last 7 days",
       "made": 1,
       "used": [
-        "speedbreaker"
+        "speedbreaker",
+        "truck"
       ]
     }
   }
