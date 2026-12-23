@@ -1,6 +1,7 @@
 // Calm low-poly 3D story renderer. Every frame is a pure function of time t: window.renderAt(t).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { applyWorld, pickWorld } from './worlds.js';
 
 const W = 720, H = 1280;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -275,6 +276,7 @@ function applyTheme(style) {
     ground.material = new THREE.MeshBasicMaterial({ color: 0x03040a });
   }
 }
+let worldCam = null;
 window.initStory = async (story) => {
   ST = story;
   if (ST.screen) { SCREEN_TITLE = ST.screen.title; ST.screen.tips.forEach((x, i) => { TIPS[i] = x; }); }
@@ -287,6 +289,7 @@ window.initStory = async (story) => {
   await document.fonts.load('700 40px Poppins'); await document.fonts.ready; bolt = makeBolt(); scene.add(bolt.root); makeScreen();
   const L = ST.lines; const S0 = (n) => L.find(l => l.scene === n).start; ST.T = { ride0: 0, slipIn: S0('slip_in'), slip: S0('slip'), after: S0('after'), intro: S0('intro'), lesson: S0('lesson1'), l8: S0('lesson2'), l9: S0('lesson3'), outro: S0('outro'), end: ST.total };
   applyPalette(ST.palette); applyTheme(ST.style); document.body.classList.add(ST.style || 'lowpoly3d');
+  if (ST.style !== 'neon_wire') worldCam = applyWorld(ST.world || pickWorld(), { scene, ground, skyMesh, hemi, key, rng, pathAt, d0: D0, d1: D1 });
 };
 
 function lineAt(t) { let cur = -1; ST.lines.forEach((l, i) => { if (l.start - 0.15 <= t) cur = i; }); return cur; }
@@ -410,6 +413,7 @@ window.renderAt = (t) => {
     guide.visible = t >= T.lesson + 0.4; ring.visible = t >= T.l8 && t < T.outro; ring.material.opacity = 0.55 + 0.35 * Math.sin(t * 3) ; ring.scale.setScalar(1 + 0.06 * Math.sin(t * 3));
   }
 
+  if (worldCam) worldCam(t, camPos, camLook, showB);
   camera.position.copy(camPos); camera.lookAt(camLook);
   const liS = lineAt(t), spk = liS >= 0 ? (L[liS].speaker || 'S') : 'S';
   if (skPos && ST.bolt) { bolt.root.visible = true; bolt.root.position.set(skPos.x, skPos.y + 0.05 * Math.sin(t * 2.2), skPos.z);
