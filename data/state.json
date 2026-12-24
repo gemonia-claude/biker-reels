@@ -43,11 +43,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1045,
+          "views": 1046,
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261220_081216_0": {
@@ -145,11 +145,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 164,
+          "views": 163,
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261220_132845_0": {
@@ -201,7 +201,7 @@
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261220_160459_0": {
@@ -253,7 +253,7 @@
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261221_042700_0": {
@@ -305,7 +305,7 @@
           "likes": 2,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261221_084104_0": {
@@ -357,7 +357,7 @@
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261222_042104_0": {
@@ -409,7 +409,7 @@
           "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -457,11 +457,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 589,
-          "likes": 12,
+          "views": 639,
+          "likes": 13,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261222_133650_0_1": {
@@ -509,11 +509,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 884,
+          "views": 885,
           "likes": 3,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261222_163216_0_1": {
@@ -561,11 +561,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 974,
+          "views": 978,
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261223_042042_0_1": {
@@ -613,11 +613,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 347,
-          "likes": 3,
+          "views": 441,
+          "likes": 6,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261223_133508_0_0": {
@@ -665,11 +665,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 293,
-          "likes": 7,
+          "views": 570,
+          "likes": 10,
           "comments": 0
         },
-        "at": "2026-12-23 16:20"
+        "at": "2026-12-24 04:20"
       }
     },
     "reel_20261223_162318_0_0": {
@@ -705,7 +705,51 @@
         },
         "file": "reel_20261223_162318_0_0.bright_day.mp4",
         "created": "2026-12-23 16:27:04"
-      }
+      },
+      "stats": {
+        "at": "2026-12-24 04:20"
+      },
+      "posted": {}
+    },
+    "reel_20261224_042119_0_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261224_042119_0_0.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261224_042119_0_0",
+        "style": "lowpoly3d",
+        "topic": "cardoor",
+        "title": "Car door opening",
+        "caption": "Tried a viral hack on a Coorg hill road and almost lost my door space! Have you ever had a parked car door swing open on you?",
+        "hashtags": [
+          "#MotoTips",
+          "#RiderLife",
+          "#CoorgRides",
+          "#BikeSafety",
+          "#RoadRules"
+        ],
+        "duration": 17.18,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 219,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "myth",
+          "hook": "Viral tips will get you killed.",
+          "topic": "cardoor",
+          "format": "bike",
+          "incident": "cardoor",
+          "duration_s": 17.18
+        },
+        "file": "reel_20261224_042119_0_0.lowpoly3d.mp4",
+        "created": "2026-12-24 04:25:11"
+      },
+      "posted": {
+        "instagram": "18210977479338531",
+        "youtube": "OVKQ4_IPaqI"
+      },
+      "posted_at": "2026-12-24 04:25:55"
     }
   },
   "tg_offset": 0,
@@ -724,6 +768,11 @@
       "used": [
         "speedbreaker",
         "truck"
+      ]
+    },
+    "2026-12-24": {
+      "used": [
+        "cardoor"
       ]
     }
   }
