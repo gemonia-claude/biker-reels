@@ -146,7 +146,7 @@ def run(script_path):
     wav_path = os.path.join(outdir, rid + ".mix.wav")
     sf.write(wav_path, mix[: int(total * SR)].astype(np.float32), SR)
 
-    story = {"total": total, "lines": lines, "mouth": mouth_env(lines, wavs, total), "screen": script.get("screen"), "patch_color": script.get("patch_color"), "style": script.get("style", "lowpoly3d"), "format": script.get("format", "bike"), "incident": script.get("incident", "slip"), "palette": script.get("palette")}
+    story = {"total": total, "lines": lines, "mouth": mouth_env(lines, wavs, total), "screen": script.get("screen"), "patch_color": script.get("patch_color"), "style": script.get("style", "lowpoly3d"), "format": script.get("format", "bike"), "incident": script.get("incident", "slip"), "palette": script.get("palette"), "badge": script.get("badge")}
     story_path = os.path.join(outdir, rid + ".story.json")
     json.dump(story, open(story_path, "w"))
 

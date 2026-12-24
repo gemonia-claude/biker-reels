@@ -1,6 +1,6 @@
 """Every reel gets a different incident (and so a different animation). A hit comes back sooner."""
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from statistics import median
 
 from . import ideas
@@ -72,18 +72,51 @@ def pick(st, today_used):
     return winner if winner in free else min(free, key=lambda k: last.get(k, -1))
 
 
+# A 3 day test: one story a day, told in 4 parts. After these days the normal reels come back by themselves.
+SERIES_START = date(2026, 12, 24)
+SERIES = [
+    ("Arjun gets a message from an unknown number: do not ride tonight.", [
+        ("truck", "He ignores the message and rides out."),
+        ("rockfall", "A second message arrives: that truck was only the start."),
+        ("cardoor", "The person in the car already knows his name."),
+        ("dog", "Reveal: it was his sister, who saw his worn brake pads and wanted him to stay home.")]),
+    ("Arjun finds a stranger's helmet on his bike with a note: return it before sunset.", [
+        ("ball", "He sets off to find the owner."),
+        ("cow", "A clue inside the helmet points to an old rider."),
+        ("speedbreaker", "He learns the owner stopped riding after one mistake."),
+        ("pothole", "Reveal: the old rider is his own uncle, who left it for him as a gift.")]),
+    ("Arjun has one hour to reach his best friend before the friend's train leaves.", [
+        ("slip", "He is already late and tempted to rush."),
+        ("cardoor", "His phone shows the train is leaving early."),
+        ("truck", "He must choose between a risky gap and waiting."),
+        ("rockfall", "Reveal: he arrives in time because he rode calmly, and the friend was never leaving for good.")]),
+]
+
+
+def series_part(day, today):
+    """(premise, part number, incident, what happens) while the test runs, else None."""
+    k = (today - SERIES_START).days
+    done = len(day.get("story", []))
+    if not 0 <= k < len(SERIES) or done >= 4:
+        return None
+    premise, beats = SERIES[k]
+    return (premise, done + 1) + beats[done]
+
+
 def scripts(n, st, guidance=""):
     _register()
     now = datetime.now(IST)
     day = st.setdefault("themes", {}).setdefault(now.date().isoformat(), {})
     used_today = day.setdefault("used", [])
-    saved = ideas.INCIDENTS, ideas.HAZARDS, ideas.ANGLES, ideas._call
+    saved = ideas.INCIDENTS, ideas.HAZARDS, ideas.ANGLES, ideas._call, ideas.NAMES, ideas.PLACES
     out = []
     try:
         ideas._call = _patient(saved[3])
         for _ in range(n):
             ideas.INCIDENTS = saved[0]
-            inc, count = pick(st, used_today), len(st["reels"]) + len(out)
+            ep = series_part(day, now.date())
+            inc, count = ep[2] if ep else pick(st, used_today), len(st["reels"]) + len(out)
+            ideas.NAMES, ideas.PLACES = saved[4], saved[5]
             # same length as the real list, because generate() uses one weight per entry (5 weights)
             ideas.INCIDENTS = [inc] * 5
             hazards = list(saved[1])
@@ -94,6 +127,15 @@ def scripts(n, st, guidance=""):
             used = [r["meta"].get("caption", "") for r in list(st["reels"].values())[-4:]]
             extra = (f'Use hook_type "{hook}". Line 1 is heard over the dangerous moment itself. '
                      f"Write a new story and new tips wording, unlike these recent captions: {' / '.join(used)}")
+            if ep:
+                premise, part, _, beat = ep
+                ideas.NAMES, ideas.PLACES = ["Arjun"], ["on his ride"]
+                ideas.ANGLES = [f"part {part} of a 4 part story. {premise} In this part: {beat}"]
+                before = " | ".join(day.get("story", [])) or "nothing, this is the first part"
+                extra = (f'This is part {part} of 4 of one continuing story. Already told: {before}. '
+                         "Line 1 must hook a viewer who has not seen earlier parts. Do not name a city, place or weather. "
+                         + ("Line 9 is a cliffhanger that makes them want the next part." if part < 4
+                            else "Line 9 ends the story with a satisfying twist."))
             sc = ideas.generate(1, (guidance + " " if guidance else "") + extra,
                                 styles=[LOOKS[count % len(LOOKS)]], formats=["bike"])[0]
             sc["id"] += f"_{len(out)}"  # keeps ids different when several are made in one run
@@ -101,8 +143,13 @@ def scripts(n, st, guidance=""):
                 title = NEW[inc][2]
                 sc["title"], sc["patch_color"] = title, "#0b1016"
                 sc["screen"]["title"] = "KEY TIP  |  " + title.upper()
+            if ep:
+                sc["badge"] = f"PART {ep[1]} OF 4"
+                sc["title"] = f'{sc["title"]} | Part {ep[1]}/4'
+                sc["caption"] = f'Part {ep[1]} of 4. {sc["caption"]}'
+                day.setdefault("story", []).append(f'part {ep[1]}: ' + " ".join(x["text"] for x in sc["lines"]))
             out.append(sc)
             used_today.append(inc)
     finally:
-        ideas.INCIDENTS, ideas.HAZARDS, ideas.ANGLES, ideas._call = saved
+        ideas.INCIDENTS, ideas.HAZARDS, ideas.ANGLES, ideas._call, ideas.NAMES, ideas.PLACES = saved
     return out

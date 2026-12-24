@@ -280,6 +280,9 @@ function applyTheme(style) {
 let worldCam = null, actor = null;
 window.initStory = async (story) => {
   ST = story;
+  if (ST.badge) { const b = document.createElement('div'); b.textContent = ST.badge;
+    b.style.cssText = 'position:absolute;top:70px;left:50%;transform:translateX(-50%);z-index:30;padding:8px 20px;border-radius:30px;background:rgba(0,0,0,.6);color:#fff;font:700 26px Poppins,sans-serif;white-space:nowrap';
+    capEl.parentElement.appendChild(b); }
   if (ST.screen) { SCREEN_TITLE = ST.screen.title; ST.screen.tips.forEach((x, i) => { TIPS[i] = x; }); }
   if (ST.patch_color) window.__patch.traverse(o => { if (o.material) o.material.color.set(ST.patch_color); });
   const img = new Image(); img.src = 'mascot.jpg'; await img.decode();
