@@ -47,7 +47,7 @@
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261220_081216_0": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261220_132845_0": {
@@ -201,7 +201,7 @@
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261220_160459_0": {
@@ -253,7 +253,7 @@
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261221_042700_0": {
@@ -305,7 +305,7 @@
           "likes": 2,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261221_084104_0": {
@@ -357,7 +357,7 @@
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261222_042104_0": {
@@ -405,11 +405,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1214,
+          "views": 1216,
           "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -461,7 +461,7 @@
           "likes": 13,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261222_133650_0_1": {
@@ -513,7 +513,7 @@
           "likes": 6,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261222_163216_0_1": {
@@ -565,7 +565,7 @@
           "likes": 17,
           "comments": 0
         },
-        "at": "2026-12-24 13:31"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261223_042042_0_1": {
@@ -613,11 +613,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 568,
-          "likes": 9,
+          "views": 598,
+          "likes": 10,
           "comments": 0
         },
-        "at": "2026-12-24 13:32"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261223_133508_0_0": {
@@ -665,11 +665,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 604,
-          "likes": 11,
+          "views": 655,
+          "likes": 12,
           "comments": 0
         },
-        "at": "2026-12-24 13:32"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261223_162318_0_0": {
@@ -707,7 +707,7 @@
         "created": "2026-12-23 16:27:04"
       },
       "stats": {
-        "at": "2026-12-24 13:32"
+        "at": "2026-12-24 16:18"
       },
       "posted": {}
     },
@@ -756,11 +756,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 635,
+          "views": 667,
           "likes": 7,
           "comments": 0
         },
-        "at": "2026-12-24 13:32"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261224_061524_0_0": {
@@ -808,11 +808,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 893,
+          "views": 965,
           "likes": 6,
           "comments": 0
         },
-        "at": "2026-12-24 13:32"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261224_083336_0_0": {
@@ -860,11 +860,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 401,
-          "likes": 6,
+          "views": 634,
+          "likes": 9,
           "comments": 0
         },
-        "at": "2026-12-24 13:32"
+        "at": "2026-12-24 16:18"
       }
     },
     "reel_20261224_133354_0_0": {
@@ -905,7 +905,59 @@
         "instagram": "18292945747293741",
         "youtube": "9hTDFEvsoko"
       },
-      "posted_at": "2026-12-24 13:40:23"
+      "posted_at": "2026-12-24 13:40:23",
+      "stats": {
+        "instagram": {
+          "likes": 1,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 788,
+          "likes": 5,
+          "comments": 0
+        },
+        "at": "2026-12-24 16:18"
+      }
+    },
+    "reel_20261224_161855_0_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261224_161855_0_0.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261224_161855_0_0",
+        "style": "lowpoly3d",
+        "topic": "dog",
+        "title": "Dog On The Road | Part 4/4",
+        "caption": "Part 4 of 4. Part 4: She begged me to stay in bed tonight. Did Arjun survive the night ride? Drop your thoughts below!",
+        "hashtags": [
+          "#bikerlife",
+          "#motovlog",
+          "#streetcraft",
+          "#ridersafety",
+          "#bikestory"
+        ],
+        "duration": 19.05,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 200,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "She begged me to stay in.",
+          "topic": "dog",
+          "format": "bike",
+          "incident": "dog",
+          "duration_s": 19.05
+        },
+        "file": "reel_20261224_161855_0_0.lowpoly3d.mp4",
+        "created": "2026-12-24 16:22:29"
+      },
+      "posted": {
+        "instagram": "18142586575631251",
+        "youtube": "25lkwr2ICsg"
+      },
+      "posted_at": "2026-12-24 16:23:14"
     }
   },
   "tg_offset": 0,
@@ -931,12 +983,14 @@
         "cardoor",
         "truck",
         "rockfall",
-        "cardoor"
+        "cardoor",
+        "dog"
       ],
       "story": [
         "part 1: He saw it pulling out fast. That massive delivery truck, obviously. It completely blocked his lane. His stomach dropped instantly. How to dodge pulling trucks. Watch front hub for movement. Max brake pressure upright only. Scan 12 seconds ahead always. Follow for part two next.",
         "part 2: She begged me to come over. She said she was totally wet. Then the flash flood hit. I outran the rising mud. Survive flash floods out there. Scan road ahead for water. Brake straight before the bend. Keep bike upright on gravel. Follow for more close calls.",
-        "part 3: She said don't come over tonight. So I jumped on my bike. A parked door opened wide. I almost hit the pavement. Avoid the deadly door zone. Ride full door width away. Watch heads through car glass. Scan side mirrors for drivers. Follow now for part four."
+        "part 3: She said don't come over tonight. So I jumped on my bike. A parked door opened wide. I almost hit the pavement. Avoid the deadly door zone. Ride full door width away. Watch heads through car glass. Scan side mirrors for drivers. Follow now for part four.",
+        "part 4: She begged me to stay in. My mom hates night rides. Stray dog charged my line. Smooth stop, no drama at all. Dodge stray animals like a pro. Trail brake gently into turns. Target open space not obstacle. Flash high beams to alert dogs. Follow for more daily riding tips!"
       ]
     }
   }
