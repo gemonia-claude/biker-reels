@@ -47,7 +47,7 @@
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261220_081216_0": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261220_132845_0": {
@@ -201,7 +201,7 @@
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261220_160459_0": {
@@ -253,7 +253,7 @@
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261221_042700_0": {
@@ -305,7 +305,7 @@
           "likes": 2,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261221_084104_0": {
@@ -357,7 +357,7 @@
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261222_042104_0": {
@@ -405,11 +405,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1212,
+          "views": 1213,
           "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -457,11 +457,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 643,
+          "views": 655,
           "likes": 13,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261222_133650_0_1": {
@@ -509,11 +509,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 885,
-          "likes": 3,
+          "views": 1005,
+          "likes": 7,
           "comments": 0
         },
-        "at": "2026-12-24 06:13"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261222_163216_0_1": {
@@ -561,11 +561,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 1048,
+          "views": 1067,
           "likes": 17,
           "comments": 0
         },
-        "at": "2026-12-24 06:14"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261223_042042_0_1": {
@@ -613,11 +613,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 482,
-          "likes": 6,
+          "views": 498,
+          "likes": 9,
           "comments": 0
         },
-        "at": "2026-12-24 06:14"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261223_133508_0_0": {
@@ -665,11 +665,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 570,
+          "views": 587,
           "likes": 10,
           "comments": 0
         },
-        "at": "2026-12-24 06:14"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261223_162318_0_0": {
@@ -707,7 +707,7 @@
         "created": "2026-12-23 16:27:04"
       },
       "stats": {
-        "at": "2026-12-24 06:14"
+        "at": "2026-12-24 08:30"
       },
       "posted": {}
     },
@@ -756,11 +756,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 283,
-          "likes": 3,
+          "views": 496,
+          "likes": 6,
           "comments": 0
         },
-        "at": "2026-12-24 06:14"
+        "at": "2026-12-24 08:30"
       }
     },
     "reel_20261224_061524_0_0": {
@@ -801,7 +801,59 @@
         "instagram": "18357586972268974",
         "youtube": "ryLsrE0SmZ4"
       },
-      "posted_at": "2026-12-24 06:20:06"
+      "posted_at": "2026-12-24 06:20:06",
+      "stats": {
+        "instagram": {
+          "likes": 11,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 266,
+          "likes": 4,
+          "comments": 0
+        },
+        "at": "2026-12-24 08:30"
+      }
+    },
+    "reel_20261224_083336_0_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261224_083336_0_0.lowpoly3d.mp4",
+      "meta": {
+        "id": "reel_20261224_083336_0_0",
+        "style": "lowpoly3d",
+        "topic": "rockfall",
+        "title": "Rocks on the road | Part 2/4",
+        "caption": "Part 2 of 4. Arjun barely dodged the falling rocks after that mysterious text. How do you scan for mountain hazards when riding at night? Drop your tips below!",
+        "hashtags": [
+          "#motorcycle",
+          "#bikelife",
+          "#motoart",
+          "#bikersofinstagram",
+          "#ridesafe"
+        ],
+        "duration": 16.45,
+        "tags": {
+          "style": "lowpoly3d",
+          "animation": "lowpoly3d_narrator_v1",
+          "pace_wpm": 227,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "She begged me to come over.",
+          "topic": "rockfall",
+          "format": "bike",
+          "incident": "rockfall",
+          "duration_s": 16.45
+        },
+        "file": "reel_20261224_083336_0_0.lowpoly3d.mp4",
+        "created": "2026-12-24 08:36:48"
+      },
+      "posted": {
+        "instagram": "18132859343005295",
+        "youtube": "ELOeq3IsicQ"
+      },
+      "posted_at": "2026-12-24 08:37:32"
     }
   },
   "tg_offset": 0,
@@ -825,10 +877,12 @@
     "2026-12-24": {
       "used": [
         "cardoor",
-        "truck"
+        "truck",
+        "rockfall"
       ],
       "story": [
-        "part 1: He saw it pulling out fast. That massive delivery truck, obviously. It completely blocked his lane. His stomach dropped instantly. How to dodge pulling trucks. Watch front hub for movement. Max brake pressure upright only. Scan 12 seconds ahead always. Follow for part two next."
+        "part 1: He saw it pulling out fast. That massive delivery truck, obviously. It completely blocked his lane. His stomach dropped instantly. How to dodge pulling trucks. Watch front hub for movement. Max brake pressure upright only. Scan 12 seconds ahead always. Follow for part two next.",
+        "part 2: She begged me to come over. She said she was totally wet. Then the flash flood hit. I outran the rising mud. Survive flash floods out there. Scan road ahead for water. Brake straight before the bend. Keep bike upright on gravel. Follow for more close calls."
       ]
     }
   }
