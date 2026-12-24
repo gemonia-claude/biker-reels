@@ -47,7 +47,7 @@
           "likes": 14,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261220_040933_0": {
@@ -98,7 +98,7 @@
           "likes": 18,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261220_081216_0": {
@@ -149,7 +149,7 @@
           "likes": 2,
           "comments": 1
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261220_132845_0": {
@@ -201,7 +201,7 @@
           "likes": 11,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261220_160459_0": {
@@ -253,7 +253,7 @@
           "likes": 21,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261221_042700_0": {
@@ -305,7 +305,7 @@
           "likes": 2,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261221_084104_0": {
@@ -357,7 +357,7 @@
           "likes": 16,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261222_042104_0": {
@@ -409,7 +409,7 @@
           "likes": 15,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261222_084149_0_1": {
@@ -457,11 +457,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 639,
+          "views": 643,
           "likes": 13,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261222_133650_0_1": {
@@ -513,7 +513,7 @@
           "likes": 3,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:13"
       }
     },
     "reel_20261222_163216_0_1": {
@@ -561,11 +561,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 978,
-          "likes": 16,
+          "views": 1048,
+          "likes": 17,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:14"
       }
     },
     "reel_20261223_042042_0_1": {
@@ -613,11 +613,11 @@
           "comments": 0
         },
         "youtube": {
-          "views": 441,
+          "views": 482,
           "likes": 6,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:14"
       }
     },
     "reel_20261223_133508_0_0": {
@@ -669,11 +669,11 @@
           "likes": 10,
           "comments": 0
         },
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:14"
       }
     },
     "reel_20261223_162318_0_0": {
-      "status": "approved",
+      "status": "failed",
       "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261223_162318_0_0.bright_day.mp4",
       "meta": {
         "id": "reel_20261223_162318_0_0",
@@ -707,7 +707,7 @@
         "created": "2026-12-23 16:27:04"
       },
       "stats": {
-        "at": "2026-12-24 04:20"
+        "at": "2026-12-24 06:14"
       },
       "posted": {}
     },
@@ -749,7 +749,59 @@
         "instagram": "18210977479338531",
         "youtube": "OVKQ4_IPaqI"
       },
-      "posted_at": "2026-12-24 04:25:55"
+      "posted_at": "2026-12-24 04:25:55",
+      "stats": {
+        "instagram": {
+          "likes": 1,
+          "comments": 0
+        },
+        "youtube": {
+          "views": 283,
+          "likes": 3,
+          "comments": 0
+        },
+        "at": "2026-12-24 06:14"
+      }
+    },
+    "reel_20261224_061524_0_0": {
+      "status": "posted",
+      "file": "/home/runner/work/biker-reels/biker-reels/out/reel_20261224_061524_0_0.bright_day.mp4",
+      "meta": {
+        "id": "reel_20261224_061524_0_0",
+        "style": "bright_day",
+        "topic": "truck",
+        "title": "Truck pulling out | Part 1/4",
+        "caption": "Part 1 of 4. Arjun ignored the mysterious warning text and almost paid the price. Would you stop if a stranger texted you? Tell me below!",
+        "hashtags": [
+          "#bikersofinstagram",
+          "#motoreels",
+          "#ridingtips",
+          "#bikelife",
+          "#bikestory"
+        ],
+        "duration": 18.21,
+        "tags": {
+          "style": "bright_day",
+          "animation": "bright_day_narrator_v1",
+          "pace_wpm": 191,
+          "voice": "am_michael",
+          "voice_speed": 1.25,
+          "music": "ambient_aminor_v1",
+          "hook_type": "outcome_first",
+          "hook": "He saw it pulling out fast.",
+          "topic": "truck",
+          "format": "bike",
+          "incident": "truck",
+          "duration_s": 18.21
+        },
+        "file": "reel_20261224_061524_0_0.bright_day.mp4",
+        "created": "2026-12-24 06:18:56"
+      },
+      "posted": {
+        "instagram": "18357586972268974",
+        "youtube": "ryLsrE0SmZ4"
+      },
+      "posted_at": "2026-12-24 06:20:06"
     }
   },
   "tg_offset": 0,
@@ -772,7 +824,11 @@
     },
     "2026-12-24": {
       "used": [
-        "cardoor"
+        "cardoor",
+        "truck"
+      ],
+      "story": [
+        "part 1: He saw it pulling out fast. That massive delivery truck, obviously. It completely blocked his lane. His stomach dropped instantly. How to dodge pulling trucks. Watch front hub for movement. Max brake pressure upright only. Scan 12 seconds ahead always. Follow for part two next."
       ]
     }
   }
