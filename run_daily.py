@@ -40,6 +40,10 @@ def publish_approved(st, dry=False):
     for rid, r in st["reels"].items():
         if r["status"] != "approved" or dry:
             continue
+        if not os.path.exists(r["file"]):  # made by an earlier cloud run: the video is gone
+            r["status"] = "failed"
+            state.save(st)
+            continue
         m, text = r["meta"], r["meta"]["caption"] + "\n\n" + " ".join(r["meta"]["hashtags"])
         posted = r.setdefault("posted", {})
         try:
